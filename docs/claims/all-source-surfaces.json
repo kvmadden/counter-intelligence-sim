@@ -5230,1220 +5230,800 @@
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "Ask",
     "hash": "5632aefc70ebd0e581592139d0046b2db0c54a41ac3ebef38b5787e9e2252e08",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "?",
     "hash": "15c5e748338b7ecd1296c700d6863dad8091e354a9dfa475fbb4bffba89d225f",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "Offer",
     "hash": "01c9b52a56683d8c42d4d414958551da774681df9d48b9c80617b96c20f9d650",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "+",
     "hash": "7297d2085ea0adffc396d546235c67b5cb031150ab4a66a5c72794841e9176b3",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "Sit with it",
     "hash": "1db226b53748d866a0ea41af29d3fe9718fd78718c112166ce3f69904e17022a",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "·",
     "hash": "bcb83b961aca46595117672e61ee7af1c6ee97e67c4c1ea4390d1c476d46612c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "Close",
     "hash": "d7cf5045c01b2eb981a4b2640ddf66c8de124d3874c0df894afd23a04e256eca",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 13,
+    "line": 14,
     "text": "×",
     "hash": "1d534bfdbf3b8a7ce3f997af949250d04f4431f85d7350b92ff7be0c9655fa66",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 14,
+    "line": 15,
     "text": "(prefers-reduced-motion: reduce)",
     "hash": "a6dd579b0995d29bf20a34439c74eed7bddfcf228ffd4b7e9d29093d814f398e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 35,
-    "text": "sc-pips sc-pips--",
-    "hash": "0d88af30ffe0b259d85efebc0f83da5d9734a0063ebdd017c68310706d5b9d1d",
+    "line": 36,
+    "text": "sc-pips",
+    "hash": "68694e94637be165b264591ed314ab63d15d9a721bbabedef2493557fe7f7c62",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 35,
+    "line": 36,
     "text": "true",
     "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 36,
+    "line": 37,
     "text": "is-lit",
     "hash": "88f8a28eff09366f8b363f239ac5cee6120b876a7c48e34738b00d3fd5f76c77",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 43,
-    "text": "You",
-    "hash": "b292bba7a2bf07073379c438911ce0900dc50a64f6b0bdef72468524ddb258d6",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 54,
-    "text": "is-open",
-    "hash": "1b3faebb2507ee21f80a024515deb518990b69d783fd8b604948bd53d9af130b",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 54,
-    "text": "sc-lane sc-lane--",
-    "hash": "1302cefe013676c368e08091bf181446d4e2caf59c8dff3ebf869ec711dc8748",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 55,
-    "text": "sc-lane-head",
-    "hash": "a0c8e09e49952e291f8aac11f55632c65f66f0f89575818ef4c35fc68bbd967d",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 55,
-    "text": "sc-lane-glyph",
-    "hash": "795dab772e9ab74cad3fba2a8070dcc1e2c403c96f12a6899f59804a5fe36cd7",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 55,
-    "text": "true",
-    "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 56,
-    "text": "sc-lane-steps",
-    "hash": "ff52287d672e6971e03c15993bf6e335e4116de62c16ed62c15419debc147386",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 59,
-    "text": "is-said",
-    "hash": "df26f1801355189d37c6db315efa6214ded097822c8f2525071c9a7c18125cab",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 60,
-    "text": "sc-redacted",
-    "hash": "e871e18cf4907ca05ed71fa64102a93dbda7a8140f15693e4450ab4d4a19bceb",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 60,
-    "text": "Not played yet",
-    "hash": "ef362d266fe42d2a9a6caee652e3df2547531d5819c2ea8c5a8cc81bda8694e2",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 64,
-    "text": "is-found",
-    "hash": "d99bcf2a66530cbdd843967e39bee8bcdf1b528b6f2309036144464be06946f7",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 64,
-    "text": "sc-lane-end",
-    "hash": "180bb0a72f6720d7e4200047033ddf6f0a6697ceffc6177d4555de3c0bb189aa",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 66,
-    "text": "sc-lane-rank",
-    "hash": "24956ae563d1523aa9153df27972f6c8b6fbb54260fa1181a4a4ec1733aa0904",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 66,
-    "text": "Rank",
-    "hash": "d86498d166929d7d1a9ba59ca73891b277c8fddc0e49f23bf024f0f40c850855",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 66,
-    "text": "/",
-    "hash": "5c9b3f1f9f3f0b91310d5f195b55aa8757f3d29ac2954b8b4ba4968946264c55",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 67,
-    "text": "sc-locked",
-    "hash": "fedc8349374781b2d79bd1ce01dd15cbdfbfb87d22cf5833c468ebe8b2589d20",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 67,
-    "text": "Ending locked",
-    "hash": "ddf5fbaa600fb0edf18ce790caec56814749f0c898b0fc9c2facfc4c8d06c654",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 67,
-    "text": "sc-lane-rank",
-    "hash": "24956ae563d1523aa9153df27972f6c8b6fbb54260fa1181a4a4ec1733aa0904",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 67,
-    "text": "Play this take",
-    "hash": "c81c3eb6e3827bc8e1cd8f2c46e25db85b1360de710f22649f605953ef9bf819",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 71,
-    "text": "sc-map",
-    "hash": "72dfa1e90af6cead96cdb848cc4f11945bf3ed3df7df6f04f6bd91a4dc523136",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 71,
-    "text": "Branch map",
-    "hash": "0c4e6c4474a776beec132753cb8ec672ad71299664256d34c0de64a8049b3a5a",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 72,
-    "text": "sc-eyebrow",
-    "hash": "55b74ed46b4ce42896355fc6abd9fedf3344b0c5314dbd8152ba764afba40b22",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 72,
-    "text": "Branch map",
-    "hash": "0c4e6c4474a776beec132753cb8ec672ad71299664256d34c0de64a8049b3a5a",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 73,
-    "text": "sc-shared",
-    "hash": "2d07201fb425d57e8609ae9493a21c1f87aa6a9e09c3a426fdc721d77abac3cf",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 76,
-    "text": "is-said",
-    "hash": "df26f1801355189d37c6db315efa6214ded097822c8f2525071c9a7c18125cab",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 76,
-    "text": "sc-redacted",
-    "hash": "e871e18cf4907ca05ed71fa64102a93dbda7a8140f15693e4450ab4d4a19bceb",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 76,
-    "text": "Not played yet",
-    "hash": "ef362d266fe42d2a9a6caee652e3df2547531d5819c2ea8c5a8cc81bda8694e2",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 79,
-    "text": "is-now",
-    "hash": "636c5854a45bec59ad0d8627a86474021380ecb50dd478466185d16d83c43daf",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 79,
-    "text": "sc-fork",
-    "hash": "201e2aa460ef7ed9ca4c5b0a94fe74f009c0113594a6ac40cec1c2377bfd8eed",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 79,
-    "text": "The fork",
-    "hash": "60c8f4da01933e1b8359bbb08d96789d4dc7a727a9bb693aff41276517090ecc",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 80,
-    "text": "sc-lanes",
-    "hash": "e5d0293f2964272e957696a0750eb79f110861b492fa9b776ba24e775efe3db0",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 80,
-    "text": "listen",
-    "hash": "3237ced043ee02810536760dbe5970a8ad7ba6591bc86fe3f7beb4530ad746c6",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 80,
-    "text": "push",
-    "hash": "8f23a1425ab02758f9635b218fe18b6f8ebf9d477be165a3ceb115ec12084a3e",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 86,
+    "line": 44,
     "text": "sc-ladder",
     "hash": "e2b7e1ad08dac8dc2be04bdd293af449de14f670936cb8dd72295a4e4d17597b",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 86,
-    "text": "How Jordan would describe it",
-    "hash": "83f53d616cbccb013b956bfc16024cc0882e0cf44a2b0ba2d76f0806cce1ffeb",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 87,
-    "text": "sc-eyebrow",
-    "hash": "55b74ed46b4ce42896355fc6abd9fedf3344b0c5314dbd8152ba764afba40b22",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 87,
+    "line": 44,
     "text": "How Jordan tells it on the way out",
     "hash": "c3c0160e9e0108c4d65d5c7ee31647b239d4670078c8c8a94e8d366dcb528fed",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 92,
+    "line": 45,
+    "text": "sc-eyebrow",
+    "hash": "55b74ed46b4ce42896355fc6abd9fedf3344b0c5314dbd8152ba764afba40b22",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/Showcase.jsx",
+    "line": 45,
+    "text": "How Jordan tells it on the way out",
+    "hash": "c3c0160e9e0108c4d65d5c7ee31647b239d4670078c8c8a94e8d366dcb528fed",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/Showcase.jsx",
+    "line": 50,
     "text": "is-hit",
     "hash": "403af2326dcd300b46e0f0b3425acf7cd5fb1b788726fa94ae6583de751df7fd",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 93,
+    "line": 50,
+    "text": "is-now",
+    "hash": "636c5854a45bec59ad0d8627a86474021380ecb50dd478466185d16d83c43daf",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/Showcase.jsx",
+    "line": 51,
     "text": "sc-rung",
     "hash": "0b6d1904eddd433e208b3260f22ac7ed0205062306306f364d0fb11400030751",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 94,
+    "line": 52,
     "text": "sc-rung-text",
     "hash": "9dd403534351ed8ff7e7caf22387e2ddae8a2d4c462e6b46a38119100b592159",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 95,
+    "line": 53,
     "text": "sc-rung-marks",
     "hash": "4eebc62f5973243a95e2d57ad4f8befdb768a2755f4a89d1e5504834d5ffee5c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 95,
-    "text": "sc-mark sc-mark--",
-    "hash": "4e4673e59035b796df69863f4737dd8580c2bfe072e23ae4e45cecabeb1290c2",
+    "line": 53,
+    "text": "is-now",
+    "hash": "636c5854a45bec59ad0d8627a86474021380ecb50dd478466185d16d83c43daf",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 99,
-    "text": "sc-ladder-hint",
-    "hash": "6849b1104fda2427e82810fe89144ae03c4aa3b12312fab271442b613c00704d",
+    "line": 53,
+    "text": "sc-mark",
+    "hash": "ba375d71153fc8a1d571e332ff0fbda98cc12b69939ce3a3b28fa3eb0d0fc7cc",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 99,
-    "text": "Both takes start the same. The fork decides the rung.",
-    "hash": "b366c10e9b4c64c3d72e676a92f578d56d1db16fff90962a471454bd994ca2cb",
+    "line": 63,
+    "text": "is-good",
+    "hash": "c167cad3cc82222f7898f758a27b9bc643e97c9a9cf34bbfb5e6bd3fcf9b543d",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 99,
-    "text": "Six rungs, in the patient's own words. Pressure caps the climb.",
-    "hash": "b5ea13a6bf5b603d02c995e1914f1bedcd8ef7f7b9d01b34a378a59ab45772f0",
+    "line": 63,
+    "text": "is-bad",
+    "hash": "79bbb59b896b910075b1d682ac0aeae3236c84052f91cfa6a9f17b3c92f12f5e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 106,
-    "text": "sc-outcome sc-outcome--",
-    "hash": "0f6eb127d41bd3f85a7aae6eb48384c24f82bbe0ec5ba1f6571743a786424b3e",
+    "line": 63,
+    "text": "sc-outcome",
+    "hash": "a6cb93840314ffca38c9dc768006e8dab8af784fca1951c85c05ede7a215c869",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 106,
+    "line": 63,
     "text": "sc-outcome-title",
     "hash": "546661ab26439e25d6f5832a2fe7b60f869f8b4c8eab85aaa149a34015ed4dd0",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 106,
+    "line": 63,
     "text": "-1",
     "hash": "6b54ef0f2b5a5ef8e655f3ee42f1630f4f098d1007decc5ca13855879dd63657",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 106,
+    "line": 63,
     "text": "showcase-outcome",
     "hash": "eb678b02ef3f07f93751e3f199b422756d686bf991425fb3b9d059529801d1e1",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 107,
+    "line": 64,
     "text": "sc-outcome-top",
     "hash": "f09b8a34367f91f06cb017f5e410babe64294fa0a33a73aebe14107cf5ef7f80",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 108,
+    "line": 65,
     "text": "sc-stamp",
     "hash": "76752e1e71f0ccea0a7aac1e1f197c5fe763fab90a83a3383befd06942e2e931",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 109,
+    "line": 66,
     "text": "sc-outcome-rank",
     "hash": "0ede27b0732063eef4a95bafe6cffb0e85831c817a778cfed2bb5170b6c77c85",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 109,
+    "line": 66,
     "text": "Rank",
     "hash": "f1b3f7feb24ace5149e29058e4597bb9fe6cfdba3b399f477673e6fd3b7e8858",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 109,
+    "line": 66,
     "text": "/",
     "hash": "5c9b3f1f9f3f0b91310d5f195b55aa8757f3d29ac2954b8b4ba4968946264c55",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 111,
+    "line": 68,
     "text": "sc-outcome-title",
     "hash": "546661ab26439e25d6f5832a2fe7b60f869f8b4c8eab85aaa149a34015ed4dd0",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 111,
+    "line": 68,
     "text": "sc-outcome-quote",
     "hash": "c69c316530b41602dee84290ce2d2e7568b95b00683f153d28e4faac00a88c5e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 112,
-    "text": "sc-outcome-happened",
-    "hash": "731a708ed45c1f4a25e1d96cef7a613ae562ea09e72a5d3eb3449c19bc551723",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 113,
+    "line": 69,
     "text": "sc-outcome-pivot",
     "hash": "ee305f1b24b3d03c3b240467bbfff0267b0f7c38f89672aa4259821827c205f6",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 113,
-    "text": "sc-eyebrow",
-    "hash": "55b74ed46b4ce42896355fc6abd9fedf3344b0c5314dbd8152ba764afba40b22",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 113,
-    "text": "What the fork did",
-    "hash": "e4025aa041c0ae01a3f90da480097e1882019c0fff3692b50e56a71c9dea06b8",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 114,
-    "text": "sc-outcome-note",
-    "hash": "3ebe8731f9fb4970a9880c43aad5594c7c740813852b8619496a1809732a49cd",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 115,
-    "text": "sc-outcome-sources",
-    "hash": "0d485ee18344f6c644fd4144b88383c941e8d5882d44307dc8775791f45a9d25",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 115,
-    "text": "facts used, each from a CDC page ·",
-    "hash": "ff83fa7a28e0c8a3570722bf3b70f1346207009b095ba34be8c3f45785ba575d",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 115,
-    "text": "review status on each",
-    "hash": "c9dec9e9807e028972a32e21da1e2f6ea9a8a9fc97cb30abccca64f7fd862d1f",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 116,
+    "line": 70,
     "text": "sc-outcome-compare",
     "hash": "09c8b8a69b36f1034da404be7ca5f63ad39b223676ef70182d06b85648a09911",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 117,
-    "text": "sc-mark sc-mark--",
-    "hash": "4e4673e59035b796df69863f4737dd8580c2bfe072e23ae4e45cecabeb1290c2",
+    "line": 71,
+    "text": "sc-mark",
+    "hash": "ba375d71153fc8a1d571e332ff0fbda98cc12b69939ce3a3b28fa3eb0d0fc7cc",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 117,
-    "text": "· Rank",
-    "hash": "a58ced19295dbe6ab7a30ddb8c3e656ebb365ecedc4a07adf2a40e2da9e56b44",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 117,
+    "line": 71,
     "text": "/",
     "hash": "5c9b3f1f9f3f0b91310d5f195b55aa8757f3d29ac2954b8b4ba4968946264c55",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 119,
+    "line": 73,
     "text": "sc-outcome-actions",
     "hash": "aa1bbd1193fee8facaad64ec1183b32c0dcb4cd56c8a4bffac08f0009f54866d",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 120,
+    "line": 74,
     "text": "button",
     "hash": "a7b7924d4eee5c9f3142a5dfe41a0d842c388bd1168967fdb19228eb0b43fe78",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 120,
+    "line": 74,
     "text": "sc-btn sc-btn--primary",
     "hash": "32725306452d903cc3c99340c65d483fa972709b56596edcb07ab34f250588ad",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 120,
-    "text": "Watch the",
-    "hash": "ad23dd91c82321bda149394af3e4ac472ecdf9cc87567d77730a1a2f662feaf7",
+    "line": 74,
+    "text": "Try another answer ·",
+    "hash": "021be8cfee4fb24d2998dd9d85caa744ee1361d886b733883aa5b9c0d2cb8805",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 120,
-    "text": "take again",
-    "hash": "6b729eb8aaabfa8b66fc02dcc82774dc10d0a98e9f350cde4f6926b27f747ad3",
+    "line": 74,
+    "text": "left",
+    "hash": "88266c7e7d983f3694b3195b5c20781d4c7b78d1af4ab6457264f879b5f10060",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 120,
-    "text": "Play the",
-    "hash": "3a57a96ada6bca98249f0ea7753a19df1e66905bb3fc27d0f16074f08c8b4e36",
+    "line": 74,
+    "text": "Try another answer",
+    "hash": "7a48e17c98bb4acd76b0fef062370e35abe6290cd3c8c1fdaa624abadaf0414f",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 120,
-    "text": "take",
-    "hash": "5f5438758c88d8320ad2e957e067d72b92142248b2ad10f15cf21d5012d8bdae",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 121,
+    "line": 75,
     "text": "button",
     "hash": "a7b7924d4eee5c9f3142a5dfe41a0d842c388bd1168967fdb19228eb0b43fe78",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 121,
+    "line": 75,
     "text": "sc-btn",
     "hash": "d7797d1d5ae5d34a71530d0226114a3acd8cd1f7e1d8cf2b9bf2ac63e27d3cb1",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 121,
+    "line": 75,
     "text": "Start over",
     "hash": "ca7e25a7dce565cf81cbe1924c75542129895f91b5d6cdca85ef244f3c8e9c00",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 139,
+    "line": 92,
     "text": "ended",
     "hash": "0f27529487e95082cf0bd9f021be1ede2adc650b34db2ba96235d8805ad49bb3",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 151,
+    "line": 104,
     "text": "[role=group]",
     "hash": "9eedbeeec0858a45e659173451c0234eb1dd390c5e983aa9b903f59c09963804",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 167,
+    "line": 116,
     "text": "enc-encounter sc",
     "hash": "6c8b7cd7d24c442bbc51cf838a98849a7bf46e56d71d848943c3f8dcba49cd18",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 167,
+    "line": 116,
     "text": "showcase",
     "hash": "49135e7f93bb027663b5561ee26f03d0634ba148c43be1c8829b135b9ebc7d10",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 167,
+    "line": 116,
     "text": "none",
     "hash": "30a0924a3360be687d1df9fcbbfdff62c01bc0fd14036ab9076cf7f451568666",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 167,
+    "line": 116,
     "text": "ended",
     "hash": "0f27529487e95082cf0bd9f021be1ede2adc650b34db2ba96235d8805ad49bb3",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 167,
+    "line": 116,
     "text": "fork",
     "hash": "9e2bf898b6c19aa3a52a6f2f606b01f5328293c71ca3c02a1fd0a1e60af5fef0",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 167,
+    "line": 116,
     "text": "playing",
     "hash": "d83b11c0a17c2fc1d1c731f3dd03b59e730e490fcf2a2e946ffaa99e0dfb559c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 168,
+    "line": 117,
     "text": "sc-bar",
     "hash": "85b8811f42c91e994cb86e1578d42b09c54872dbe0c76a5be2e539329604aeef",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 169,
+    "line": 118,
     "text": "sc-title",
     "hash": "5e00c0d5654406f38c0b8a88c6831b6c8bdfa03568dd011b02ef8bf3193530d5",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 169,
+    "line": 118,
     "text": "Counter Intelligence",
     "hash": "42c62c57412324e1ad0501d6f94172309eb5d4af58a3b9d7bb7bf05e6f776ff5",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 170,
+    "line": 119,
     "text": "sc-sub",
     "hash": "f6654384cca93805f2c034cf63803f68796b835c89fa0addb022a5c61598cafe",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 170,
+    "line": 119,
     "text": "Field demo",
     "hash": "ff104ae642fbf07bc25b590aee7b9065f1a0f5a3fa8debc3c87a2583ef82047b",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 170,
+    "line": 119,
     "text": "true",
     "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 170,
+    "line": 119,
     "text": "·",
     "hash": "bcb83b961aca46595117672e61ee7af1c6ee97e67c4c1ea4390d1c476d46612c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 170,
+    "line": 119,
     "text": "Fictional patient",
     "hash": "4c2a50ebe1fe5dd5c23662e8d4730a1b151d22b1b4ee205e7a6bc916201a6d64",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 170,
-    "text": "true",
-    "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 170,
-    "text": "sc-hide-narrow",
-    "hash": "a412a7c40f7c8e33be397241f26f7110a973ae85dd75604cba8e44f0ca643416",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 170,
-    "text": "·",
-    "hash": "bcb83b961aca46595117672e61ee7af1c6ee97e67c4c1ea4390d1c476d46612c",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 170,
-    "text": "sc-hide-narrow",
-    "hash": "a412a7c40f7c8e33be397241f26f7110a973ae85dd75604cba8e44f0ca643416",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 170,
-    "text": "Every line from the game's script",
-    "hash": "9d65569bad43e3366891769cb8c8fd9a4f034e74f715b6d74fb8fd0b285fb41f",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 172,
+    "line": 121,
     "text": "sc-stage",
     "hash": "d5bb2bd0ce26567d4c88eff77d3b805af3938cc2a3de49de14d0fc9582ea5697",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 173,
+    "line": 122,
     "text": "sc-counter",
     "hash": "e6c5541a24fe1eff60da96cac93b60c4b119976035a5a7f5dda0f856214ce212",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 174,
+    "line": 123,
     "text": "enc-viewport",
     "hash": "b6c43d0eb65e56b870ef05fcc8d7e6bbd7a17189acdc07ce632b2f18440dfc68",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 174,
+    "line": 123,
     "text": "The counter",
     "hash": "6e509e8041f29a477e0448edbe26d7ae595b006a363c4e083bce35a881e15edc",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 175,
-    "text": "jordan-",
-    "hash": "42e50002f0892e260199ff37c986567c69b50495a76644f1a36ae7539ca7f745",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 175,
+    "line": 125,
     "text": "jordan",
     "hash": "1a6a2679e9991386f9da70c7c211db35707450ae7fba405b85036e45a6b510a4",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 175,
+    "line": 125,
     "text": "First-person view across a pharmacy counter. Jordan waits on the other side, and your hand holds a pen.",
     "hash": "ed72aaefc912dcd62995866061783145adabfb5b80a0b8c99a1809fb57142e33",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 177,
+    "line": 127,
     "text": "enc-hud-top",
     "hash": "25c53ce20312dac809a3965ed61a990526573412a784eb0d78460661f68a8141",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 178,
+    "line": 128,
     "text": "enc-readout",
     "hash": "24cdc3942764de09b191ca79d3689965cffce58170475eb63c08589e3254e8e8",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 178,
+    "line": 128,
     "text": "Exchange",
     "hash": "d078e5ac3cf58e84c39b7c73677f907245032fdafd7e68359be50a48de0300d2",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 178,
+    "line": 128,
     "text": "/",
     "hash": "5c9b3f1f9f3f0b91310d5f195b55aa8757f3d29ac2954b8b4ba4968946264c55",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 179,
-    "text": "sc-hud-take sc-hud-take--",
-    "hash": "bf5071c38685fa630580caf3ad2fe94b2b48008b41bdfb3d5b770a32547ce26f",
+    "line": 129,
+    "text": "sc-hud-take",
+    "hash": "86c7425397fc98d5bb938f1a1afc0bfb1bf630d54478be0ea59182397be31cee",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 179,
-    "text": "take",
-    "hash": "5f5438758c88d8320ad2e957e067d72b92142248b2ad10f15cf21d5012d8bdae",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 181,
-    "text": "sc-fork-banner",
-    "hash": "d20ed34fb99afe5dbc951419e357c9c25f5b177ac23a2df9dc61b979bebf1359",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 181,
-    "text": "true",
-    "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 181,
-    "text": "The fork",
-    "hash": "60c8f4da01933e1b8359bbb08d96789d4dc7a727a9bb693aff41276517090ecc",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 183,
+    "line": 132,
     "text": "enc-dialogue sc-dialogue",
     "hash": "adb413fe80b887206e59aee882a953f74a37e84e24bb9603ca7399259c116794",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 183,
+    "line": 132,
     "text": "polite",
     "hash": "b717f458d02594cc2d44a9326ddb729ca763f84620b1afa5bcf2945d30780c57",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 184,
+    "line": 133,
     "text": "You",
     "hash": "b292bba7a2bf07073379c438911ce0900dc50a64f6b0bdef72468524ddb258d6",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 184,
-    "text": "is-push",
-    "hash": "64cb444573ad4eefe98a15c2e1e3282eb0b885172b475bd237433166d2076cd8",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 184,
+    "line": 133,
     "text": "sc-you",
     "hash": "76e66d7678f930b28016022524343c8d2aa905bbeaa8350ac903ceced04f1cb6",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 184,
+    "line": 133,
     "text": "You",
     "hash": "b292bba7a2bf07073379c438911ce0900dc50a64f6b0bdef72468524ddb258d6",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 185,
+    "line": 134,
     "text": "enc-speaker",
     "hash": "aceb6ba015701b83cccd9b97a00e84592ea48ed3fd03d6bcfa08daef2dff5f5a",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 186,
+    "line": 135,
     "text": "enc-line",
     "hash": "c973132af9307253cb35308f3f6a3d059c2370c655ddfde9a41095e881d430df",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 186,
+    "line": 135,
     "text": "sc-caret",
     "hash": "b6123fa25901176281457190a84ddf48f76c459c249561f1944009636de77b2b",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 186,
+    "line": 135,
     "text": "true",
     "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 186,
+    "line": 135,
     "text": "▌",
     "hash": "2c9d21be3fac321cc321d8d48be4604f9b86b6e0956acf2c6d1ab5d87a5a2fdb",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 188,
+    "line": 137,
     "text": "is-ended",
     "hash": "a987b2046053efb11fee5973d043b40db200599f81f9b9f255cdb35646cdf59e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 188,
+    "line": 137,
     "text": "enc-deck sc-deck",
     "hash": "f91872aa3df438f3b955e16ce3c2cbd97d71e70799cd6e14aec19a82e6f40f29",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 188,
+    "line": 137,
     "text": "Outcome",
     "hash": "f6fae270abfea21719663c7331d860d01ceab71412ec25c77a88102547bce515",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 188,
+    "line": 137,
     "text": "Choose a line",
     "hash": "4580256fa0e455a6067f5b206e7b2d53376fb19b646f7122102579707d38d7a1",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
+    "line": 139,
     "text": "enc-choices sc-choices",
     "hash": "3dfc8233419936d610b2dd48b4847b034b2b57cc3d02df5f914c1695748e77a7",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
+    "line": 139,
     "text": "-1",
     "hash": "6b54ef0f2b5a5ef8e655f3ee42f1630f4f098d1007decc5ca13855879dd63657",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
+    "line": 139,
     "text": "group",
     "hash": "654e1e2086cfe138c17524654e03ad5f2c290613eb7dfc194e3b44dcc165fa56",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
-    "text": "The fork: choose a line",
-    "hash": "0159d749aa69d008cdcdb39ceaf47740549f5c8ec333af47cd6463aa9560298f",
+    "line": 139,
+    "text": "Four ways to answer",
+    "hash": "0c86b4a19136e3f070a10996507d7aecbbad58f28631a4dbe893dbe9fa9b22c0",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
+    "line": 139,
     "text": "Your line",
     "hash": "9f6841935d0c12f54eb7ba12d67c445510a01d126ef9b0d6ab281f7972084f08",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
+    "line": 139,
     "text": "yes",
     "hash": "6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 190,
+    "line": 139,
     "text": "no",
     "hash": "04a06452677210a3cdaec376fd5ebbca1714cb7af9e62bf5cce1644310a9086a",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 191,
-    "text": "enc-choices-head",
-    "hash": "3283fdde63f84f13c0416d83ceb7d163801083d52ae335feff1a9ceb62da0f81",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 191,
+    "line": 140,
     "text": "enc-choices-title",
     "hash": "82eb2cb3552d7e08ceba6a5ac1aecc7663c7fe1e629fb1bac53e985b723607a2",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 191,
-    "text": "The fork · choose a line",
-    "hash": "093d64e6afeb88851c16bb24ea414913dc6b878e0ed0319c5b891736aa2805fd",
+    "line": 140,
+    "text": "Four ways to answer · pick one",
+    "hash": "3510f72e1ff63f276757e9cd4c9f4f92f8558aa4c5bc6fcac2431e0c8daca0de",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 191,
+    "line": 140,
     "text": "Your line",
     "hash": "9f6841935d0c12f54eb7ba12d67c445510a01d126ef9b0d6ab281f7972084f08",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 191,
+    "line": 143,
     "text": "button",
     "hash": "a7b7924d4eee5c9f3142a5dfe41a0d842c388bd1168967fdb19228eb0b43fe78",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 191,
-    "text": "enc-back",
-    "hash": "b1a8c529343f19a3ae73f57594698654cc1a2dfdf87b4ad4aa9e395899a80fa8",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 191,
-    "text": "Skip",
-    "hash": "9d5e4440db18e477c11fa231a7a2e7e0cc69cfb647bbb90987ed83bb4a5b26cd",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 194,
-    "text": "button",
-    "hash": "a7b7924d4eee5c9f3142a5dfe41a0d842c388bd1168967fdb19228eb0b43fe78",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 194,
+    "line": 143,
     "text": "enc-choice sc-choice",
     "hash": "d741f787d6b687295f9fab9a58d8708d4f93ca053466518906fe358c3b791609",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 195,
+    "line": 144,
     "text": "sc-choice-family",
     "hash": "70b38bba1fdf070363a864c5589f5121b2763e43be1506be0bd8a2b8af697f32",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 195,
+    "line": 144,
     "text": "true",
     "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 196,
+    "line": 145,
     "text": "sc-choice-line",
     "hash": "ffc967501eac298e3dd9bcb727e0171538f094924a4e36bbe98ea5a9108af6d3",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 202,
+    "line": 151,
     "text": "sc-panel",
     "hash": "42ccca3e27578aed87dc58ac1e20d8385cf2878062de745dc8fadbb5430b0520",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 202,
-    "text": "How the fork plays out",
-    "hash": "856b427173dee9041f7a8aed866a06abbc9871f29295534b01c320d2a2e791d9",
+    "line": 151,
+    "text": "How it lands",
+    "hash": "20cd8722cbfe5a3b3a98a7fabbdb1be3a542fdea42f0f149dec8e113683ead2b",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 203,
+    "line": 152,
     "text": "sc-panel-intro",
     "hash": "e626ab45c2011e9e2f901096d30a542ff78f96d1168afe932c34af5fe2271162",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 204,
+    "line": 153,
     "text": "sc-eyebrow",
     "hash": "55b74ed46b4ce42896355fc6abd9fedf3344b0c5314dbd8152ba764afba40b22",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 204,
-    "text": "One fork, two endings",
-    "hash": "0f09dd50ed1238f7a6f9d9a0ac8d0398b9fa4ab2372933f64bd45e18149fd0a7",
+    "line": 153,
+    "text": "One patient, four answers",
+    "hash": "9add42ded12724d137538c5b3329a521ef966f8a2f215311ec07451158f6df26",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 205,
+    "line": 154,
     "text": "sc-headline",
     "hash": "fce0ac9df9f0c24d638de49419e299223b3e391c16931544c966791d60a9f087",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 205,
-    "text": "Same patient. Same opening. One choice decides how she leaves.",
-    "hash": "d0459b7e85c3b4eb35262a53f851914cf451605ffd015d30b215c3aa29e3c83d",
+    "line": 154,
+    "text": "Jordan has a bus in ten minutes. What you say next decides how she leaves.",
+    "hash": "52584d8846539aa61eb1cb88d9bd5c437ae0fabe650173ac1a9e8897d7219109",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 206,
-    "text": "sc-lede",
-    "hash": "569287c648bbbc599f511351a6f76381c41345ebcc779dfa9dcad859efeb5993",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 206,
-    "text": "Jordan has a bus in ten minutes and a bad memory of last year's shot. You play the pharmacist. The game ranks the result by what happened",
-    "hash": "b5d1161b11b0b7f2dc0f901df19e8e960c8eea99ae26e88cca2f653fc141d965",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 206,
-    "text": "and",
-    "hash": "88734c440aebeb4de038a415f416c0ef2c8e40672507ace7449de5f8fb71560a",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 206,
-    "text": "how you got there.",
-    "hash": "b84b1c8844b92cadb003620a85d30628a0ae299431bb5d821003189b9a051847",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/Showcase.jsx",
-    "line": 210,
+    "line": 157,
     "text": "sc-fine",
     "hash": "141de57308125bd848d6d47814165afc7cb0dedf2d5df36b4a9d11cf3f2867fc",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/Showcase.jsx",
-    "line": 210,
-    "text": "Fictional prototype for practicing conversations. Not medical advice.",
-    "hash": "8ebe47b6080db534d040ab7b1e4465bfb6585e329f2f0fd071ad97650290d601",
+    "line": 157,
+    "text": "Fictional prototype. Every line is from the game's reviewed script. Not medical advice.",
+    "hash": "61b930305b9b1366d829cfb99a83af84f9bfa0c713ca5426d5227da6bc626f17",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -11950,23 +11530,51 @@
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 15,
-    "text": "listen",
-    "hash": "3237ced043ee02810536760dbe5970a8ad7ba6591bc86fe3f7beb4530ad746c6",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/showcase.js",
-    "line": 16,
-    "text": "Listen",
-    "hash": "1fdac13cef1e869a3e7894c4c12074ac18bcddc0259e27a8247efed21b7ef75a",
+    "line": 17,
+    "text": "explain",
+    "hash": "4c7d995e1e6179f1cc8dada95a139a9c60641ecddaff54523662fb4e898f4827",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
     "line": 17,
-    "text": "?",
-    "hash": "15c5e748338b7ecd1296c700d6863dad8091e354a9dfa475fbb4bffba89d225f",
+    "text": "Explain",
+    "hash": "f4a2274ec9f00619cd6edb1fd2bf0608cd17b01dfde97698ca5e47051b807b4c",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 17,
+    "text": "hesitant.offer-next-bus",
+    "hash": "84a02b89cad181168b0613ded2de03d8953b376b92c5035b64cf9804091a6a2b",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 17,
+    "text": "hesitant.offer-book",
+    "hash": "6e4f13dcac765412c153075e150a96226ebe347aa49d5edac91bcf6c84c99497",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 17,
+    "text": "booking.close",
+    "hash": "67f216a36424b351b92765036162f621d8ceaa073d2f7acd58f607494846fba9",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 18,
+    "text": "ask",
+    "hash": "e43a5493c180fde1ca0c3b266b7781876016f68d2caaa937e049f3c050b87a66",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 18,
+    "text": "Ask",
+    "hash": "5632aefc70ebd0e581592139d0046b2db0c54a41ac3ebef38b5787e9e2252e08",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -11999,84 +11607,98 @@
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 21,
+    "line": 19,
     "text": "push",
     "hash": "8f23a1425ab02758f9635b218fe18b6f8ebf9d477be165a3ceb115ec12084a3e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 22,
+    "line": 19,
     "text": "Push",
     "hash": "29099917b81d3bb8824e0b8393797294cc13a9ba91442cf93bb42211dcbfdf9c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 23,
-    "text": "+",
-    "hash": "7297d2085ea0adffc396d546235c67b5cb031150ab4a66a5c72794841e9176b3",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/showcase.js",
-    "line": 24,
+    "line": 19,
     "text": "hesitant.push-quick",
     "hash": "34e325a6cd3568c2fc1e7ccbf9df09eaa3cc74641e1016e793cbfc09921f134e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 28,
-    "text": "listen",
-    "hash": "3237ced043ee02810536760dbe5970a8ad7ba6591bc86fe3f7beb4530ad746c6",
+    "line": 20,
+    "text": "wait",
+    "hash": "f3010736707aae1a39dfde0a213d373f3b4342ab9e48d52dd049725e4bfa5fe2",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 28,
-    "text": "push",
-    "hash": "8f23a1425ab02758f9635b218fe18b6f8ebf9d477be165a3ceb115ec12084a3e",
+    "line": 20,
+    "text": "Wait",
+    "hash": "f677ded98f40f0d0a179779e93e6821ed64b2260bf11f5eba0a71043196b718e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 28,
-    "text": "listen",
-    "hash": "3237ced043ee02810536760dbe5970a8ad7ba6591bc86fe3f7beb4530ad746c6",
+    "line": 20,
+    "text": "hesitant.sit",
+    "hash": "1a7369dc837af51d3c68ed4bae62775342315e199c94da1042c32479300bf603",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 38,
+    "line": 20,
+    "text": "concern.offer-facts",
+    "hash": "8bca81b738914fc8eeb80b8036c4f8c5550d9c7d7ef5c402a094d793b2cbb7e6",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 20,
+    "text": "open.next-bus",
+    "hash": "242ca718c2565488fac487a90d766defa2cdecac97bfd6aad1aeb4ce2eec4f87",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 20,
+    "text": "today.close-seat",
+    "hash": "64127b2fa50f9e89471fb7cf62ebea996380e0d49794c176298a3c91d6b0082c",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/showcase.js",
+    "line": 33,
     "text": "Showcase move \"",
     "hash": "7172bf060f519893ef5bf8280cf83d0f35135ffebb6abbd7694e94e0d3235e36",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 38,
+    "line": 33,
     "text": "\" is not live at node \"",
     "hash": "6779b6d6dde0305cf5cf552c147e58e4840d70cf6d9964745676b9faf4254871",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 38,
+    "line": 33,
     "text": "\"",
     "hash": "0c926fba014b31b506cd4ceb60d646c0c867432650fa0671fcafed6b772614a3",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 48,
+    "line": 43,
     "text": "encounter",
     "hash": "aad788374f405174ce7a3b45d8d5988ee79170dc1f7fe63307e620494ca0c8ec",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/showcase.js",
-    "line": 56,
+    "line": 51,
     "text": "encounter",
     "hash": "aad788374f405174ce7a3b45d8d5988ee79170dc1f7fe63307e620494ca0c8ec",
     "decision": "pending factual-surface classification by Kevin"

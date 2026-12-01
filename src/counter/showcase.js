@@ -1,8 +1,8 @@
 // The public field demo: one short run of Jordan's file, played through the real
 // engine, with one fork. Every line comes from trees/jordan.js as written and
 // reviewed, so the demo invents no dialogue and no health fact. Only the order of
-// moves is chosen here: two shared moves, then the fork, where a listening move and a
-// pushing move lead to the endings the game itself computes.
+// moves is chosen here: two shared moves, then the fork, where four of the game's own
+// answers lead to the endings the game itself computes.
 import { createRun, debriefFor, outcomeOf, takeTurn, textOf, treeFor } from "./engine.js";
 
 export const SHOWCASE_PATIENT = "jordan";
@@ -10,22 +10,17 @@ export const SHOWCASE_PATIENT = "jordan";
 // The moves before the fork, the same for both takes.
 export const SHARED = Object.freeze(["counter.ask-permission", "permission.offer-shot"]);
 
+// Four of the six lines the game offers at this moment (Kevin, 2026-12-01: two
+// options read as a toy). Each gets its own reply and ends somewhere different. Order
+// is the deck's, not a ranking, so the listening answer is not always first.
 export const TAKES = Object.freeze({
-  listen: Object.freeze({
-    id: "listen",
-    label: "Listen",
-    glyph: "?",
-    moves: Object.freeze(["hesitant.ask-pause", "concern.offer-facts", "open.book", "booking.ask-anyone"]),
-  }),
-  push: Object.freeze({
-    id: "push",
-    label: "Push",
-    glyph: "+",
-    moves: Object.freeze(["hesitant.push-quick"]),
-  }),
+  explain: Object.freeze({ id: "explain", label: "Explain", moves: Object.freeze(["hesitant.offer-next-bus", "hesitant.offer-book", "booking.close"]) }),
+  ask: Object.freeze({ id: "ask", label: "Ask", moves: Object.freeze(["hesitant.ask-pause", "concern.offer-facts", "open.book", "booking.ask-anyone"]) }),
+  push: Object.freeze({ id: "push", label: "Push", moves: Object.freeze(["hesitant.push-quick"]) }),
+  wait: Object.freeze({ id: "wait", label: "Wait", moves: Object.freeze(["hesitant.sit", "concern.offer-facts", "open.next-bus", "today.close-seat"]) }),
 });
 
-export const other = (takeId) => (takeId === "listen" ? "push" : "listen");
+export const TAKE_IDS = Object.freeze(Object.keys(TAKES));
 
 // The label the player sees for a move, read from the tree with the run's flags.
 function choiceOf(run, optionId) {
@@ -42,12 +37,12 @@ export function labelFor(run, optionId) {
 // The scripted moves for a take, in order: the shared ones, then the take's own.
 export const scriptFor = (takeId) => [...SHARED, ...TAKES[takeId].moves];
 
-// The move the player is offered next. At the fork both takes' first moves are
-// offered, listening first; elsewhere only the scripted one.
+// The move the player is offered next. At the fork every take's first move is
+// offered; elsewhere only the scripted one.
 export function offersFor(run, takeId) {
   if (!run || run.phase !== "encounter") return [];
   if (run.turns < SHARED.length) return [labelFor(run, SHARED[run.turns])];
-  if (run.turns === SHARED.length && !takeId) return [labelFor(run, TAKES.listen.moves[0]), labelFor(run, TAKES.push.moves[0])];
+  if (run.turns === SHARED.length && !takeId) return TAKE_IDS.map((id) => labelFor(run, TAKES[id].moves[0]));
   const move = TAKES[takeId]?.moves[run.turns - SHARED.length];
   return move ? [labelFor(run, move)] : [];
 }
@@ -59,6 +54,9 @@ export const atFork = (run, takeId) => Boolean(run) && run.phase === "encounter"
 export const takeOf = (run) => takeOfMove(run?.taken?.[SHARED.length]);
 
 export const startShowcase = () => createRun(SHOWCASE_PATIENT);
+
+// A fresh run already at the fork, for "try another answer".
+export const atForkRun = () => SHARED.reduce((run, move) => step(run, move), startShowcase());
 
 export function step(run, optionId) {
   return takeTurn(run, optionId, run.revision);
@@ -95,6 +93,7 @@ export function summaryOf(run) {
     method: debrief.method,
     sources: debrief.sources.map(({ id, org, title, url, review }) => ({ id, org, title, url, label: review.label })),
     turns: run.turns,
-    pivot: noteOf(TAKES[takeOf(run)]?.moves[0]),
+    // What the answer did: the fork move's own note, or the first note on its path.
+    pivot: (TAKES[takeOf(run)]?.moves ?? []).map(noteOf).find(Boolean) ?? null,
   };
 }

@@ -988,28 +988,31 @@ test("uses readable paper surfaces when the browser requests a light theme", asy
   }, surfaces.ink))
 })
 
-// The public field demo (/showcase): one run of Jordan's file with one fork. Played
-// both ways in one visit, the listening take lands at rank 6 and the push at rank 2,
-// and the branch map then shows both endings. Same overflow and 44px rules as the game.
-test("plays the field demo both ways, listening to rank 6 and pushing to rank 2", async ({ page }) => {
+// The public field demo (/showcase): one run of Jordan's file with a four-way fork.
+// Asking lands rank 6, pushing rank 2, and "try another answer" goes straight back to
+// the fork. Kevin, 2026-12-01: every state fits one screen with no scrolling.
+test("plays the field demo, four answers at the fork, each state on one screen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/showcase");
   const demo = page.getByTestId("showcase");
-  await expect(demo).toHaveAttribute("data-phase", "playing");
+  const fits = async () => expect(await page.evaluate(() => {
+    const doc = document.documentElement;
+    const clipped = [...document.querySelectorAll(".sc button, .sc-outcome, .enc-dialogue")].filter((el) => { const box = el.getBoundingClientRect(); return box.height > 0 && box.bottom > window.innerHeight + 0.5; }).length;
+    const small = [...document.querySelectorAll(".sc button")].filter((el) => { const box = el.getBoundingClientRect(); return box.width > 0 && (box.height < 44 || box.width < 44); }).length;
+    return { scroll: doc.scrollHeight - doc.clientHeight, overflow: doc.scrollWidth - doc.clientWidth, clipped, small };
+  })).toEqual({ scroll: 0, overflow: 0, clipped: 0, small: 0 });
+  await fits();
   for (const id of ["counter.ask-permission", "permission.offer-shot"]) await page.locator(`[data-move="${id}"]`).click();
   await expect(demo).toHaveAttribute("data-phase", "fork");
-  await expect(page.locator(".sc-choice")).toHaveCount(2);
+  await expect(page.locator(".sc-choice")).toHaveCount(4);
+  await fits();
   for (const id of ["hesitant.ask-pause", "concern.offer-facts", "open.book", "booking.ask-anyone"]) await page.locator(`[data-move="${id}"]`).click();
   const outcome = page.getByTestId("showcase-outcome");
-  await expect(outcome).toContainText("Party of two");
   await expect(outcome).toContainText("Rank 6 / 6");
-  await page.getByRole("button", { name: /Play the push take/i }).click();
-  for (const id of ["counter.ask-permission", "permission.offer-shot", "hesitant.push-quick"]) await page.locator(`[data-move="${id}"]`).click();
+  await fits();
+  await page.getByRole("button", { name: /Try another answer/i }).click();
+  await expect(demo).toHaveAttribute("data-phase", "fork");
+  await page.locator('[data-move="hesitant.push-quick"]').click();
   await expect(outcome).toContainText("Rank 2 / 6");
-  await expect(page.locator(".sc-lane-end.is-found")).toHaveCount(2);
-  const layout = await page.evaluate(() => ({
-    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    small: [...document.querySelectorAll("button")].filter((button) => { const box = button.getBoundingClientRect(); return box.width > 0 && (box.height < 44 || box.width < 44); }).length,
-  }));
-  expect(layout).toEqual({ overflow: 0, small: 0 });
+  await fits();
 });
