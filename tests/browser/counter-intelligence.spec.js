@@ -987,3 +987,32 @@ test("uses readable paper surfaces when the browser requests a light theme", asy
     return value
   }, surfaces.ink))
 })
+
+// The public field demo (/showcase): one run of Jordan's file with a four-way fork.
+// Asking lands rank 6, pushing rank 2, and "try another answer" goes straight back to
+// the fork. Kevin, 2026-12-01: every state fits one screen with no scrolling.
+test("plays the field demo, four answers at the fork, each state on one screen", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/showcase");
+  const demo = page.getByTestId("showcase");
+  const fits = async () => expect(await page.evaluate(() => {
+    const doc = document.documentElement;
+    const clipped = [...document.querySelectorAll(".sc button, .sc-outcome, .enc-dialogue")].filter((el) => { const box = el.getBoundingClientRect(); return box.height > 0 && box.bottom > window.innerHeight + 0.5; }).length;
+    const small = [...document.querySelectorAll(".sc button")].filter((el) => { const box = el.getBoundingClientRect(); return box.width > 0 && (box.height < 44 || box.width < 44); }).length;
+    return { scroll: doc.scrollHeight - doc.clientHeight, overflow: doc.scrollWidth - doc.clientWidth, clipped, small };
+  })).toEqual({ scroll: 0, overflow: 0, clipped: 0, small: 0 });
+  await fits();
+  for (const id of ["counter.ask-permission", "permission.offer-shot"]) await page.locator(`[data-move="${id}"]`).click();
+  await expect(demo).toHaveAttribute("data-phase", "fork");
+  await expect(page.locator(".sc-choice")).toHaveCount(4);
+  await fits();
+  for (const id of ["hesitant.ask-pause", "concern.offer-facts", "open.book", "booking.ask-anyone"]) await page.locator(`[data-move="${id}"]`).click();
+  const outcome = page.getByTestId("showcase-outcome");
+  await expect(outcome).toContainText("Rank 6 / 6");
+  await fits();
+  await page.getByRole("button", { name: /Another answer/i }).click();
+  await expect(demo).toHaveAttribute("data-phase", "fork");
+  await page.locator('[data-move="hesitant.push-quick"]').click();
+  await expect(outcome).toContainText("Rank 2 / 6");
+  await fits();
+});
