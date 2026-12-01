@@ -125,6 +125,7 @@
   .sc-panel-intro, .sc-fine { grid-column: 1 / -1; }
   .sc-map, .sc-ladder { display: flex; flex-direction: column; min-height: 0; }
   .sc-lanes { flex: 1; }
+  .sc-lane-steps { flex: 1; align-content: space-evenly; }
   .sc-ladder ol { flex: 1; grid-auto-rows: 1fr; }
   .sc-headline { font-size: 1.625rem; }
 }
