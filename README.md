@@ -91,6 +91,10 @@ Command logs and earlier failed runs are in [VERIFICATION.md](docs/VERIFICATION.
 
 ## Authorship
 
-Kevin Madden designed the game, wrote the conversations and ranking rules, and is the clinical reviewer. AI coding tools helped build the code, the tests and the proof package, and proposed the draft passage mappings and test labels. See [HOW-BUILT](docs/HOW-BUILT.md). Code is MIT licensed. No employer content and no real patient information.
+Kevin Madden designed the game, wrote the conversations and ranking rules, and is the clinical reviewer. AI coding tools helped build the code, the tests and the proof package, and proposed the draft passage mappings and test labels. See [HOW-BUILT](docs/HOW-BUILT.md). No employer content and no real patient information.
 
 </details>
+
+## Copyright
+
+Copyright Kevin Madden. All rights reserved. Shared for viewing as portfolio work. No license is granted to use, copy or modify.
