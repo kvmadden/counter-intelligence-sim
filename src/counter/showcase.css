@@ -8,9 +8,9 @@
 .sc-sub { margin: 0; display: flex; gap: 8px; font-family: var(--enc-font-hud); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ci-menu-dim); white-space: nowrap; }
 .sc-sub span:first-child { color: var(--sc-gold); }
 
-.sc-stage { height: calc(100dvh - var(--sc-bar-h)); display: flex; }
-.sc-counter { flex: 1 1 auto; min-width: 0; height: 100%; display: flex; flex-direction: column; }
-.sc .enc-viewport { flex: 1 1 0; min-height: 8rem; }
+.sc-stage { height: calc(100dvh - var(--sc-bar-h)); display: flex; flex-direction: column; }
+.sc .sc-scene { flex: 1 1 0; min-height: 7rem; }
+.sc-side { flex: none; display: flex; flex-direction: column; min-height: 0; }
 .sc-hud-take { margin: 12px 8px 0 0; padding: 4px 8px; border: 1px solid var(--sc-gold); border-radius: 3px; font-family: var(--enc-font-hud); font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sc-gold); background: color-mix(in srgb, var(--enc-hud-shadow) 55%, transparent); }
 
 /* -- the line ------------------------------------------------------------- */
@@ -63,30 +63,33 @@
 .sc-mark.is-now { background: var(--sc-gold); color: var(--ci-night); }
 .sc-outcome .sc-mark { background: color-mix(in srgb, var(--enc-muted) 20%, transparent); color: var(--enc-text); }
 
-/* -- the panel: wide screens only ----------------------------------------- */
-.sc-panel { display: none; }
-.sc-eyebrow { display: block; margin: 0 0 8px; font-family: var(--enc-font-hud); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sc-gold); }
-.sc-headline { margin: 0; max-width: 34rem; font-family: var(--enc-font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.4; letter-spacing: 0.02em; color: var(--ci-menu); text-wrap: balance; }
-.sc-fine { margin: 0; font-family: var(--enc-font-hud); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ci-menu-dim); }
-.sc-ladder { padding: 20px; border: 1px solid var(--ci-night-lift); border-radius: 6px; background: var(--ci-backdrop-deep); }
-.sc-ladder ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.sc-ladder li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; min-height: 48px; padding: 4px 10px; border-radius: 3px; color: var(--ci-menu-dim); transition: background-color 200ms ease; }
+/* -- the right column on wide screens ------------------------------------ */
+.sc-panel-intro, .sc-ladder { display: none; }
+.sc-eyebrow { display: block; margin: 0 0 6px; font-family: var(--enc-font-hud); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sc-gold); }
+.sc-headline { margin: 0; font-family: var(--enc-font-display); font-weight: 400; font-size: 1.125rem; line-height: 1.45; letter-spacing: 0.02em; color: var(--ci-menu); text-wrap: balance; }
+.sc-ladder ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; grid-auto-rows: minmax(32px, 1fr); flex: 1; min-height: 0; }
+.sc-ladder li { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 12px; padding: 0 10px; border-radius: 3px; color: var(--ci-menu-dim); transition: background-color 200ms ease; }
 .sc-ladder li.is-hit { color: var(--ci-menu); background: color-mix(in srgb, var(--ci-night-lift) 60%, transparent); }
 .sc-ladder li.is-now { background: var(--ci-night-lift); box-shadow: inset 3px 0 0 var(--sc-gold); }
-.sc-rung { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid currentColor; font-family: var(--enc-font-hud); font-size: 0.8125rem; }
-.sc-rung-text { font-size: 1rem; line-height: 1.25; }
+.sc-rung { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid currentColor; font-family: var(--enc-font-hud); font-size: 0.75rem; }
+.sc-rung-text { font-size: 0.9375rem; line-height: 1.25; }
 .sc-rung-marks { display: flex; gap: 4px; }
 
 @media (min-width: 1024px) {
-  .sc-counter { flex: 0 0 min(46%, 640px); }
-  .sc-panel { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 32px 48px; background: var(--ci-night); color: var(--ci-menu); }
-  .sc-ladder { max-width: 40rem; }
+  .sc-stage { flex-direction: row; }
+  .sc .sc-scene { flex: 1 1 auto; min-height: 0; }
+  .sc-side { flex: 0 0 clamp(480px, 40%, 600px); height: 100%; background: var(--ci-night); border-left: 1px solid var(--enc-border); }
+  .sc-panel-intro { display: block; flex: none; padding: 20px 20px 12px; }
+  .sc-side .sc-dialogue { border-top: 1px solid var(--enc-border); }
+  .sc-ladder { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; margin: 0 12px 12px; padding: 12px 14px; border: 1px solid var(--ci-night-lift); border-radius: 6px; background: var(--ci-backdrop-deep); }
+  .sc-ladder .sc-eyebrow { flex: none; margin-bottom: 8px; }
+  .sc-deck { background: var(--ci-night); }
 }
 @media (max-width: 560px) {
   .sc .sc-bar { padding: 0 16px; }
   .sc-title { font-size: 0.6875rem; letter-spacing: 0.16em; }
   .sc-sub { font-size: 0.6875rem; letter-spacing: 0.08em; }
-  .sc-sub span:nth-child(n+2) { display: none; }
+  .sc-wide { display: none; }
   .sc .enc-viewport { min-height: 7rem; }
   .sc-outcome-quote { font-size: 1.1875rem; }
 }

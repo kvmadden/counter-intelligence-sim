@@ -119,19 +119,26 @@ export default function Showcase() {
   return <main className="enc-encounter sc" data-testid="showcase" data-take={take ?? "none"} data-phase={ended ? "ended" : fork ? "fork" : "playing"}>
     <header className="sc-bar">
       <p className="sc-title">Counter Intelligence</p>
-      <p className="sc-sub"><span>Field demo</span><span aria-hidden="true">·</span><span>Fictional patient</span></p>
+      <p className="sc-sub"><span>Fictional demo</span><span className="sc-wide" aria-hidden="true">·</span><span className="sc-wide">Lines from the reviewed script</span><span className="sc-wide" aria-hidden="true">·</span><span className="sc-wide">Not medical advice</span></p>
     </header>
+    {/* Kevin, 12/1 (second look): use the space. Wide screens give the scene the left
+        side at full height, and the line, the answers and the ladder share the right
+        column. Phones stack the scene, the line and the answers. */}
     <div className="sc-stage">
-      <div className="sc-counter">
-        <section className="enc-viewport" aria-label="The counter">
-          {/* The scene mounts once per page: a new answer replays the same patient. */}
-          <N64Scene patientId="jordan" beat={run.turns} label="First-person view across a pharmacy counter. Jordan waits on the other side, and your hand holds a pen." />
-          <ExchangeArcs {...segments} />
-          <div className="enc-hud-top">
-            <p className="enc-readout">Exchange {Math.min(run.turns + 1, run.maxTurns)} / {run.maxTurns}</p>
-            {take && <p className="sc-hud-take">{TAKES[take].label}</p>}
-          </div>
-        </section>
+      <section className="enc-viewport sc-scene" aria-label="The counter">
+        {/* The scene mounts once per page: a new answer replays the same patient. */}
+        <N64Scene patientId="jordan" beat={run.turns} label="First-person view across a pharmacy counter. Jordan waits on the other side, and your hand holds a pen." />
+        <ExchangeArcs {...segments} />
+        <div className="enc-hud-top">
+          <p className="enc-readout">Exchange {Math.min(run.turns + 1, run.maxTurns)} / {run.maxTurns}</p>
+          {take && <p className="sc-hud-take">{TAKES[take].label}</p>}
+        </div>
+      </section>
+      <div className="sc-side">
+        <div className="sc-panel-intro">
+          <p className="sc-eyebrow">One patient, four answers</p>
+          <h1 className="sc-headline">Jordan has a bus in ten minutes. What you say next decides how she leaves.</h1>
+        </div>
         <article className="enc-dialogue sc-dialogue" aria-live="polite" onClick={finish}>
           {youBeat?.speaker === "You" && <p className="sc-you"><span>You</span>{youBeat.text}</p>}
           <p className="enc-speaker">{patientBeat.speaker}</p>
@@ -150,15 +157,8 @@ export default function Showcase() {
             })}
           </div>}
         </section>
-      </div>
-      <aside className="sc-panel" aria-label="How it lands">
-        <div className="sc-panel-intro">
-          <p className="sc-eyebrow">One patient, four answers</p>
-          <h1 className="sc-headline">Jordan has a bus in ten minutes. What you say next decides how she leaves.</h1>
-        </div>
         <Ladder done={done} current={ended ? take : null} />
-        <p className="sc-fine">Fictional prototype. Every line is from the game's reviewed script. Not medical advice.</p>
-      </aside>
+      </div>
     </div>
   </main>;
 }
