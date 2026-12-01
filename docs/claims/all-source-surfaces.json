@@ -5532,8 +5532,8 @@
   {
     "file": "src/counter/Showcase.jsx",
     "line": 74,
-    "text": "Try another answer ·",
-    "hash": "021be8cfee4fb24d2998dd9d85caa744ee1361d886b733883aa5b9c0d2cb8805",
+    "text": "Another answer ·",
+    "hash": "9a0620dd756906d4cff4333a70c83751e26620296d23c4af41d62dc128310bf7",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -5546,8 +5546,8 @@
   {
     "file": "src/counter/Showcase.jsx",
     "line": 74,
-    "text": "Try another answer",
-    "hash": "7a48e17c98bb4acd76b0fef062370e35abe6290cd3c8c1fdaa624abadaf0414f",
+    "text": "Another answer",
+    "hash": "f543f4f20c3a08c339af1b0b87ba0eba20e66670a92f738b6c751e8bb285d492",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -5567,8 +5567,8 @@
   {
     "file": "src/counter/Showcase.jsx",
     "line": 75,
-    "text": "Start over",
-    "hash": "ca7e25a7dce565cf81cbe1924c75542129895f91b5d6cdca85ef244f3c8e9c00",
+    "text": "Restart",
+    "hash": "61ecb75a107057080d23df7bc06bff461c81d6974a0860556cc2bd5dfc9dd4d9",
     "decision": "pending factual-surface classification by Kevin"
   },
   {

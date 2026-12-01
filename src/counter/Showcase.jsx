@@ -71,8 +71,8 @@ function Outcome({ takeId, summary, done, onAnother, onReplay, cardRef }) {
       {tried.map((id) => <span key={id}><b className="sc-mark">{TAKES[id].label}</b> {done[id].summary.tier.rank} / {done[id].summary.tier.of}</span>)}
     </p>}
     <div className="sc-outcome-actions">
-      <button type="button" className="sc-btn sc-btn--primary" onClick={onAnother}>{left > 0 ? `Try another answer · ${left} left` : "Try another answer"}</button>
-      <button type="button" className="sc-btn" onClick={onReplay}>Start over</button>
+      <button type="button" className="sc-btn sc-btn--primary" onClick={onAnother}>{left > 0 ? `Another answer · ${left} left` : "Another answer"}</button>
+      <button type="button" className="sc-btn" onClick={onReplay}>Restart</button>
     </div>
   </section>;
 }

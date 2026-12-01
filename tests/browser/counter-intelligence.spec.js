@@ -1010,7 +1010,7 @@ test("plays the field demo, four answers at the fork, each state on one screen",
   const outcome = page.getByTestId("showcase-outcome");
   await expect(outcome).toContainText("Rank 6 / 6");
   await fits();
-  await page.getByRole("button", { name: /Try another answer/i }).click();
+  await page.getByRole("button", { name: /Another answer/i }).click();
   await expect(demo).toHaveAttribute("data-phase", "fork");
   await page.locator('[data-move="hesitant.push-quick"]').click();
   await expect(outcome).toContainText("Rank 2 / 6");
