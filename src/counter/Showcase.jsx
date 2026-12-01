@@ -46,7 +46,10 @@ function Ladder({ done, current }) {
     <ol>
       {TIER_LADDER.map((tier, index) => ({ tier, rank: index + 1 })).reverse().map(({ tier, rank }) => {
         const here = TAKE_IDS.filter((id) => done[id]?.summary.tier.rank === rank);
-        const label = here.length ? done[here[0]].summary.tier.label : tier.label;
+        // A rung says it in the patient's words. When two answers landed there with
+        // different wording (a booked yes and a yes today), fall back to the rung's own.
+        const labels = [...new Set(here.map((id) => done[id].summary.tier.label))];
+        const label = labels.length === 1 ? labels[0] : tier.label;
         return <li key={tier.id} className={`${here.length ? "is-hit" : ""}${here.includes(current) ? " is-now" : ""}`} data-rank={rank}>
           <span className="sc-rung">{rank}</span>
           <span className="sc-rung-text"><q>{label.replace(/\.$/, "")}</q></span>
