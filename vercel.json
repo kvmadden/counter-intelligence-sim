@@ -2,5 +2,7 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm ci"
+  "installCommand": "npm ci",
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/showcase", "destination": "/index.html" }]
 }

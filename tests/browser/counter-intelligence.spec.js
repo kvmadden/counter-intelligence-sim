@@ -987,3 +987,29 @@ test("uses readable paper surfaces when the browser requests a light theme", asy
     return value
   }, surfaces.ink))
 })
+
+// The public field demo (/showcase): one run of Jordan's file with one fork. Played
+// both ways in one visit, the listening take lands at rank 6 and the push at rank 2,
+// and the branch map then shows both endings. Same overflow and 44px rules as the game.
+test("plays the field demo both ways, listening to rank 6 and pushing to rank 2", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/showcase");
+  const demo = page.getByTestId("showcase");
+  await expect(demo).toHaveAttribute("data-phase", "playing");
+  for (const id of ["counter.ask-permission", "permission.offer-shot"]) await page.locator(`[data-move="${id}"]`).click();
+  await expect(demo).toHaveAttribute("data-phase", "fork");
+  await expect(page.locator(".sc-choice")).toHaveCount(2);
+  for (const id of ["hesitant.ask-pause", "concern.offer-facts", "open.book", "booking.ask-anyone"]) await page.locator(`[data-move="${id}"]`).click();
+  const outcome = page.getByTestId("showcase-outcome");
+  await expect(outcome).toContainText("Party of two");
+  await expect(outcome).toContainText("Rank 6 / 6");
+  await page.getByRole("button", { name: /Play the push take/i }).click();
+  for (const id of ["counter.ask-permission", "permission.offer-shot", "hesitant.push-quick"]) await page.locator(`[data-move="${id}"]`).click();
+  await expect(outcome).toContainText("Rank 2 / 6");
+  await expect(page.locator(".sc-lane-end.is-found")).toHaveCount(2);
+  const layout = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    small: [...document.querySelectorAll("button")].filter((button) => { const box = button.getBoundingClientRect(); return box.width > 0 && (box.height < 44 || box.width < 44); }).length,
+  }));
+  expect(layout).toEqual({ overflow: 0, small: 0 });
+});
