@@ -15,7 +15,7 @@ export function buildPenHand() {
     place(paintedBox(0.004, 0.065, 0.006, staffPalette.penMetal), { y: 0.12, z: 0.011 }),
     painted(tube([[0, -0.045, 0], [0, -0.072, 0]], [0.0085, 0.0015], { sides: 6, capEnd: true }), staffPalette.penTip),
   ]);
-  place(pen, { rx: -0.35, rz: -0.34, x: -0.018, y: 0.03, z: -0.055 });
+  place(pen, { rotationX: -0.35, rz: -0.34, x: -0.018, y: 0.03, z: -0.055 });
   const hand = merge([
     painted(tube([[0, 0, 0.3], [0, 0, 0.12], [0, 0, 0.045]], [0.062, 0.058, 0.052], { sides: 6, twist: Math.PI / 6 }), staffPalette.coat),
     painted(tube([[0, 0, 0.06], [0, 0, 0.012]], [0.058, 0.056], { sides: 6, twist: Math.PI / 6, capEnd: true }), staffPalette.coatCuff),

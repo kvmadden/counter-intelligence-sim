@@ -15,14 +15,14 @@ import { litColor, litFlat, litTextured } from "./materials.js";
 // line) stands proud of the ring. Eight sides, with a vertex dead ahead.
 const HEAD_SIDES = 8;
 export const HEAD_RINGS = [
-  { y: -0.015, rx: 0.044, zf: 0.05, zb: 0.04, nose: 0 },
-  { y: 0.02, rx: 0.064, zf: 0.096, zb: 0.062, nose: 0 },
-  { y: 0.068, rx: 0.084, zf: 0.102, zb: 0.086, nose: 0.004 },
-  { y: 0.112, rx: 0.092, zf: 0.104, zb: 0.096, nose: 0.022 },
-  { y: 0.152, rx: 0.094, zf: 0.1, zb: 0.1, nose: 0.01 },
-  { y: 0.192, rx: 0.092, zf: 0.098, zb: 0.102, nose: 0 },
-  { y: 0.232, rx: 0.083, zf: 0.086, zb: 0.098, nose: 0 },
-  { y: 0.264, rx: 0.056, zf: 0.056, zb: 0.074, nose: 0 },
+  { y: -0.015, headRadiusX: 0.044, zf: 0.05, zb: 0.04, nose: 0 },
+  { y: 0.02, headRadiusX: 0.064, zf: 0.096, zb: 0.062, nose: 0 },
+  { y: 0.068, headRadiusX: 0.084, zf: 0.102, zb: 0.086, nose: 0.004 },
+  { y: 0.112, headRadiusX: 0.092, zf: 0.104, zb: 0.096, nose: 0.022 },
+  { y: 0.152, headRadiusX: 0.094, zf: 0.1, zb: 0.1, nose: 0.01 },
+  { y: 0.192, headRadiusX: 0.092, zf: 0.098, zb: 0.102, nose: 0 },
+  { y: 0.232, headRadiusX: 0.083, zf: 0.086, zb: 0.098, nose: 0 },
+  { y: 0.264, headRadiusX: 0.056, zf: 0.056, zb: 0.074, nose: 0 },
 ];
 const HEAD_TOP = 0.279;
 // Where the face photo lands: cheek to cheek and chin to hairline. The crop
@@ -36,7 +36,7 @@ const faceSide = (k) => k === 0 || k === 1 || k === HEAD_SIDES - 1 || k === HEAD
 function ringPoint(ring, k) {
   const a = (k / HEAD_SIDES) * Math.PI * 2;
   const c = Math.cos(a);
-  return [ring.rx * Math.sin(a), ring.y, (c >= 0 ? ring.zf : ring.zb) * c + (k % HEAD_SIDES === 0 ? ring.nose : 0)];
+  return [ring.headRadiusX * Math.sin(a), ring.y, (c >= 0 ? ring.zf : ring.zb) * c + (k % HEAD_SIDES === 0 ? ring.nose : 0)];
 }
 
 // Builds the head as one smooth-shaded loft, then splits its triangles into the
@@ -225,17 +225,17 @@ function ringAt(rings, y) {
   const i = above === -1 ? rings.length - 2 : Math.max(0, above - 1);
   const [a, b] = [rings[i], rings[i + 1]];
   const t = clamp01((y - a.y) / (b.y - a.y));
-  return { y, rx: lerp(a.rx, b.rx, t), zf: lerp(a.zf, b.zf, t), zb: lerp(a.zb, b.zb, t), nose: lerp(a.nose, b.nose, t) };
+  return { y, headRadiusX: lerp(a.headRadiusX, b.headRadiusX, t), zf: lerp(a.zf, b.zf, t), zb: lerp(a.zb, b.zb, t), nose: lerp(a.nose, b.nose, t) };
 }
 
 // How far forward the front of the head stands at (x, y), following its facets, so
 // glasses and a mustache sit on the face the photo shows rather than float off it.
 function frontOfHead(rings, x, y) {
   const r = ringAt(rings, y);
-  const corner = r.rx * Math.SQRT1_2;
+  const corner = r.headRadiusX * Math.SQRT1_2;
   const ax = Math.abs(x);
   if (ax <= corner) return lerp(r.zf + r.nose, r.zf * Math.SQRT1_2, ax / corner);
-  return lerp(r.zf * Math.SQRT1_2, 0, clamp01((ax - corner) / (r.rx - corner)));
+  return lerp(r.zf * Math.SQRT1_2, 0, clamp01((ax - corner) / (r.headRadiusX - corner)));
 }
 
 // A point around the head at height y, `turn` radians from straight ahead (a quarter
@@ -243,7 +243,7 @@ function frontOfHead(rings, x, y) {
 function aroundHead(rings, y, turn, out = 1) {
   const r = ringAt(rings, y);
   const c = Math.cos(turn);
-  return [r.rx * Math.sin(turn) * out, y, (c >= 0 ? r.zf : r.zb) * c * out];
+  return [r.headRadiusX * Math.sin(turn) * out, y, (c >= 0 ? r.zf : r.zb) * c * out];
 }
 
 // The torso's eight-sided rings are turned an eighth so a flat facet faces forward.
@@ -375,7 +375,7 @@ function cuffs(arm, width = 1.14) {
 // short-haired head is not an egg. The photo shows their inner edges.
 function ears(rings, { y = 0.128, size = [0.008, 0.028, 0.018] } = {}) {
   const r = ringAt(rings, y);
-  return [-1, 1].map((side) => place(new IcosahedronGeometry(1, 0).scale(...size), { x: side * (r.rx + 0.001), y, z: -0.008, ry: -side * 0.3 }));
+  return [-1, 1].map((side) => place(new IcosahedronGeometry(1, 0).scale(...size), { x: side * (r.headRadiusX + 0.001), y, z: -0.008, ry: -side * 0.3 }));
 }
 
 // Sam's hair: short and black, full on top with a fringe falling to his right.
@@ -502,13 +502,13 @@ const walt = derive({ lift: -0.02, shoulders: 1.12, waist: 1.2, depth: 1.18, bel
 // A taller crown for the heads without Jordan's curls or Sam's tufts to fill it: the
 // eyes sit halfway between chin and crown, as they do on a real head.
 const TALL_CROWN = HEAD_RINGS.map((ring, i) => {
-  if (i === 6) return { ...ring, y: 0.24, rx: 0.087, zf: 0.09, zb: 0.1 };
-  if (i === 7) return { ...ring, y: 0.284, rx: 0.066, zf: 0.066, zb: 0.082 };
+  if (i === 6) return { ...ring, y: 0.24, headRadiusX: 0.087, zf: 0.09, zb: 0.1 };
+  if (i === 7) return { ...ring, y: 0.284, headRadiusX: 0.066, zf: 0.066, zb: 0.082 };
   return ring;
 });
 const TALL_CROWN_TOP = 0.304;
 // A squarer jaw for the three men: a wider ring at the chin.
-const squareJaw = (rings) => rings.map((ring, i) => (i === 1 ? { ...ring, rx: 0.07 } : ring));
+const squareJaw = (rings) => rings.map((ring, i) => (i === 1 ? { ...ring, headRadiusX: 0.07 } : ring));
 // The four new crops run on up over the crown to here, above the tallest crown, so
 // each head carries its own photo's hairline and hair (make-face-texture.mjs).
 // `hairline` is where that hairline sits down each crop, as a share of its height.

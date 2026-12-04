@@ -681,6 +681,36 @@ test("plays the standalone file over file:// with zero network requests and its 
   expect(requests.filter((url) => !/^(file|data|blob):/i.test(url))).toEqual([]);
 });
 
+test("shows each patient's own offline scene when WebGL is unavailable from launch", async ({ page }) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+      return type.includes("webgl") ? null : getContext.call(this, type, ...options);
+    };
+  });
+  const file = pathToFileURL(path.resolve("dist/counter-intelligence.html")).href;
+  const dir = path.resolve("src/counter/assets/stills");
+  for (const id of Object.keys(TREES)) {
+    await page.goto(file);
+    await page.getByRole("button", { name: new RegExp(id, "i") }).click();
+    await page.getByRole("button", { name: /To the counter/ }).click();
+    const scene = page.getByRole("img", { name: new RegExp(id + " waits", "i") });
+    await expect(scene).toHaveAttribute("data-scene", "fallback");
+    const img = scene.locator("img");
+    await img.evaluate(image => image.decode());
+    expect(await img.evaluate(image => image.naturalWidth)).toBe(200);
+    const src = await img.getAttribute("src");
+    const frames = fs.readdirSync(dir).filter(name => name.startsWith(id + "-"));
+    expect(frames.some(name => src === "data:image/png;base64," + fs.readFileSync(path.join(dir, name)).toString("base64")), id).toBe(true);
+    await expect(img).toHaveAttribute("alt", "");
+    await page.getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(page.getByRole("button", { name: "All moves" })).toBeVisible();
+    // Three reports exactly this failed context creation. Every other error
+    // remains a failure, including extra errors from subsequent exchanges.
+    expect(problems.get(page).splice(0)).toEqual(["console.error: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]);
+  }
+});
+
 test("brings the scene back when the WebGL context returns, as after an iPhone background and resume", async ({ page }) => {
   await begin(page);
   const scene = page.locator(".enc-scene");
@@ -691,8 +721,10 @@ test("brings the scene back when the WebGL context returns, as after an iPhone b
     window.__loseContext.loseContext();
   });
   await expect(scene).toHaveAttribute("data-scene", "fallback");
+  await expect.poll(() => scene.locator("img").evaluate(img => img.naturalWidth)).toBe(200);
   await page.evaluate(() => window.__loseContext.restoreContext());
   await expect(scene).toHaveAttribute("data-scene", "webgl");
+  await expect(scene.locator("img")).toHaveCount(0);
   // After the restore, a resize and then leaving the encounter both dispose GPU objects.
   // Neither may touch the lost context's handles: WebKit logs every such delete as an
   // error, and the after-each check fails on it.

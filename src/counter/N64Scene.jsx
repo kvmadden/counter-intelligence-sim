@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import sceneArt from "./assets/counter-scene.png";
+import { closestStill } from "./still-framing.js";
 import jordanFace from "./assets/patient-face-64.png";
 import jordanHair from "./assets/patient-hair-32.png";
 import marcusFace from "./assets/patients/marcus-face-64.png";
@@ -10,7 +10,9 @@ import samFace from "./assets/patients/sam-face-64.png";
 import samHair from "./assets/patients/sam-hair-32.png";
 import waltFace from "./assets/patients/walt-face-64.png";
 import waltHair from "./assets/patients/walt-hair-32.png";
-import { createStage } from "./n64/stage.js";
+import { createStage, RENDER_WIDTH } from "./n64/stage.js";
+
+const STILLS = import.meta.glob("./assets/stills/*.png", { eager: true, import: "default" });
 
 // Each patient's face and hair textures, cut from their photo by
 // scripts/make-face-texture.mjs. The look itself (build, clothes, hair) is in
@@ -37,7 +39,7 @@ function lookOf(patientId) {
 // React 19; this game is on 18.3) rendered at an N64-sized internal resolution.
 // It renders on demand and never on a loop: once when ready, on resize, and a
 // seven-frame head turn per exchange, skipped under prefers-reduced-motion.
-// Without WebGL it falls back to the illustration and the encounter still plays.
+// Without WebGL it shows the same patient's settled view and the encounter still plays.
 // The scene is built once per mount for one patient, so the encounter keys it by
 // patient id: a different patient mounts a fresh scene, and the first beat reaches it.
 export default function N64Scene({ patientId, beat, label }) {
@@ -46,6 +48,9 @@ export default function N64Scene({ patientId, beat, label }) {
   const stageRef = useRef(null);
   const [status, setStatus] = useState({ mode: "starting", drawCalls: undefined });
   const [camera, setCamera] = useState("panning");
+  const [framing, setFraming] = useState("square");
+  const requested = lookOf(patientId);
+  const lookId = Object.hasOwn(FACES, requested ?? "") ? requested : "jordan";
 
   useEffect(() => {
     let active = true;
@@ -56,12 +61,11 @@ export default function N64Scene({ patientId, beat, label }) {
     canvas.className = "enc-scene-canvas";
     canvas.setAttribute("aria-hidden", "true");
     glRef.current.appendChild(canvas);
-    const lookId = lookOf(patientId);
     let stage;
     try {
       stage = createStage(canvas, {
         patientId: lookId,
-        ...(Object.hasOwn(FACES, lookId ?? "") ? FACES[lookId] : FACES.jordan),
+        ...FACES[lookId],
         reducedMotion,
         onReady: ({ drawCalls }) => active && setStatus({ mode: "webgl", drawCalls }),
         onLost: () => active && setStatus({ mode: "fallback", drawCalls: undefined }),
@@ -70,27 +74,36 @@ export default function N64Scene({ patientId, beat, label }) {
     } catch {
       canvas.remove();
       setStatus({ mode: "fallback", drawCalls: undefined });
-      return undefined;
     }
     stageRef.current = stage;
-    const observer = new ResizeObserver(([entry]) => stage.resize(entry.contentRect.width, entry.contentRect.height));
-    observer.observe(hostRef.current);
+    const host = hostRef.current;
+    const resize = () => {
+      const { width, height } = host.getBoundingClientRect();
+      if (!(width > 0 && height > 0)) return;
+      setFraming(closestStill(RENDER_WIDTH * height / width));
+      stage?.resize(width, height);
+    };
+    resize();
+    const observer = window.ResizeObserver && new ResizeObserver(resize);
+    if (observer) observer.observe(host);
+    else window.addEventListener("resize", resize);
     return () => {
       active = false;
-      observer.disconnect();
-      stage.dispose();
+      if (observer) observer.disconnect();
+      else window.removeEventListener("resize", resize);
+      stage?.dispose();
       stageRef.current = null;
       canvas.remove();
     };
     // Once per mount: a different patient is a different key, so a fresh mount.
-  }, []);
+  }, [lookId]);
 
   useEffect(() => {
     stageRef.current?.beat(beat);
   }, [beat]);
 
-  return <div ref={hostRef} className="enc-scene" role="img" aria-label={label} data-scene={status.mode} data-draw-calls={status.drawCalls} data-camera={camera}>
+  return <div ref={hostRef} className="enc-scene" role="img" aria-label={label} data-scene={status.mode} data-draw-calls={status.drawCalls} data-camera={status.mode === "fallback" ? "settled" : camera}>
     <div ref={glRef} className="enc-scene-gl" />
-    {status.mode === "fallback" && <img className="enc-scene-fallback" src={sceneArt} alt="" />}
+    {status.mode === "fallback" && <img className="enc-scene-fallback" src={STILLS[`./assets/stills/${lookId}-${framing}.png`]} alt="" />}
   </div>;
 }

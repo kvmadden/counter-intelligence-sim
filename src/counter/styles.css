@@ -28,7 +28,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .enc-scene-canvas { display: block; width: 100%; height: 100%; image-rendering: auto; }
 /* Until the first clean frame (and whenever the scene is down) show the fog colour, never a black canvas. */
 .enc-scene:not([data-scene="webgl"]) .enc-scene-gl { visibility: hidden; }
-.enc-scene-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(0.55) blur(1px); }
+.enc-scene-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; background: var(--ci-night); }
 .enc-hud-top { position: absolute; inset: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: calc(8px + var(--enc-safe-top)) 8px 0 16px; pointer-events: none; }
 .enc-hud-top > * { pointer-events: auto; }
 .enc-readout { margin: 16px 0 0; font-family: var(--enc-font-hud); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--enc-hud-text); text-shadow: 1px 1px 0 var(--enc-hud-shadow), 0 0 4px var(--enc-hud-shadow); }

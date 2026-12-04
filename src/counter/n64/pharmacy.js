@@ -57,8 +57,8 @@ export function buildPharmacy(tex) {
   const { height } = ROOM;
   const box = (w, h, d, hex, at) => place(paintedBox(w, h, d, hex), at);
 
-  add(place(tiledPlane(width, depth, 0.6), { rx: -Math.PI / 2, z: midZ }), litTextured(tex.floorTiles));
-  add(place(tiledPlane(width, depth, 1.2), { rx: Math.PI / 2, y: height, z: midZ }), litTextured(tex.ceilingTiles));
+  add(place(tiledPlane(width, depth, 0.6), { rotationX: -Math.PI / 2, z: midZ }), litTextured(tex.floorTiles));
+  add(place(tiledPlane(width, depth, 1.2), { rotationX: Math.PI / 2, y: height, z: midZ }), litTextured(tex.ceilingTiles));
   add(merge([
     place(tiledPlane(depth, height, 2.0, height), { ry: Math.PI / 2, x: -ROOM.halfWidth, y: height / 2, z: midZ }),
     place(tiledPlane(depth, height, 2.0, height), { ry: -Math.PI / 2, x: ROOM.halfWidth, y: height / 2, z: midZ }),
@@ -99,7 +99,7 @@ export function buildPharmacy(tex) {
     place(atlasPlane(0.8, 0.15, SIGNS["FIRST AID"]), { y: 2.45, z: -6.2 }),
     place(atlasPlane(0.8, 0.15, SIGNS.PHOTO), { ry: -Math.PI / 2, x: ROOM.halfWidth - 0.02, y: 2.3, z: -7.5 }),
     // The privacy line is lettered for the customers waiting behind it, so from here it reads upside down.
-    place(atlasPlane(1.6, 0.15, SIGNS["PLEASE WAIT HERE"]), { rx: -Math.PI / 2, ry: Math.PI, y: 0.005, z: -2.1 }),
+    place(atlasPlane(1.6, 0.15, SIGNS["PLEASE WAIT HERE"]), { rotationX: -Math.PI / 2, ry: Math.PI, y: 0.005, z: -2.1 }),
     // The workstation's green screen, on the monitor below.
     ...prop([[atlasPlane(0.3, 0.15, SCREEN), [0, 0.02, 0.027]]], { x: 0.46, y: 1.2, z: 0.52, ry: -0.43 }),
   ]), litTextured(tex.signs));
