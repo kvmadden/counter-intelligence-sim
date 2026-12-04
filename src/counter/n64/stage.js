@@ -167,7 +167,7 @@ function buildStage(renderer, canvas, { patientId, faceUrl, hairUrl, reducedMoti
       .join(" ")
       .replace(/\s+/g, " ")
       .trim();
-    console.error(`N64 scene: a shader failed to compile; showing the illustration instead. ${log}`.trim());
+    console.error(`N64 scene shader failed. Showing the patient's still. ${log}`.trim());
     broken = true;
     goDark();
   };

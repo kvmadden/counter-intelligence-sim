@@ -39,8 +39,8 @@ export function paintedBox(w, h, d, hex) {
   return geometry;
 }
 
-export function place(geometry, { x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0 } = {}) {
-  geometry.rotateX(rx);
+export function place(geometry, { x = 0, y = 0, z = 0, rotationX = 0, ry = 0, rz = 0 } = {}) {
+  geometry.rotateX(rotationX);
   geometry.rotateY(ry);
   geometry.rotateZ(rz);
   geometry.translate(x, y, z);

@@ -3838,8 +3838,8 @@
   {
     "file": "src/counter/N64Scene.jsx",
     "line": 2,
-    "text": "./assets/counter-scene.png",
-    "hash": "be46db9329e268b58460149e1076f6dde563e13c78e6777254714d30c1abe83e",
+    "text": "./still-framing.js",
+    "hash": "4b81dc5cd6a9ecad3bb80cd9cfd83a9b1ec2ab49029503e07677b4bb9dc0cb30",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -3921,121 +3921,198 @@
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 32,
+    "line": 15,
+    "text": "./assets/stills/*.png",
+    "hash": "d5af541864f9e632f0caf7a3a62c6a07ed1a7d170de4fec5ae8195a507df115e",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 15,
+    "text": "default",
+    "hash": "1080a60800d9e5bddc69f51489c636a776bacaadb5368f46db4aa0947c67e3ba",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 34,
     "text": "looks",
     "hash": "7956aead527d6c80aeba2a8d256cc16ecf5b1e459bdfc6712b543f21809aebf8",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 32,
+    "line": 34,
     "text": "look",
     "hash": "b3f95c301a7f764b20a608e4750adf1dcb7677df67f3c321aee58bb043040e9d",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 47,
+    "line": 49,
     "text": "starting",
     "hash": "29f06debacd50fdaa1400b49587b791b6bdc9b8b5beb739046b01fde7259f889",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 48,
+    "line": 50,
     "text": "panning",
     "hash": "5b7fa9b161432416764f17399fcaab5969c755c6a2c6090541d0f299e9c675c7",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 52,
+    "line": 51,
+    "text": "square",
+    "hash": "ed4cd4e9160a7573526a52574efbe04e38fb45c189b9fb4b7a2d2e07f5ed2bfb",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 53,
+    "text": "jordan",
+    "hash": "1a6a2679e9991386f9da70c7c211db35707450ae7fba405b85036e45a6b510a4",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 57,
     "text": "(prefers-reduced-motion: reduce)",
     "hash": "a6dd579b0995d29bf20a34439c74eed7bddfcf228ffd4b7e9d29093d814f398e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 55,
+    "line": 60,
     "text": "canvas",
     "hash": "3597e2db8fcf854e1fb789d68a13676446686e2874cf784ff0c8adc00e67ad44",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 56,
+    "line": 61,
     "text": "enc-scene-canvas",
     "hash": "ba73b7611730554643cfb95ae639b937e3e1119d336b64a30f49c66dc9e63a15",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 57,
+    "line": 62,
     "text": "aria-hidden",
     "hash": "822a87a7029951144a0ba9843861effa86511cf69df4bf2aba86421c026c8adc",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 57,
+    "line": 62,
     "text": "true",
     "hash": "18d10c7d2b4b04aaf04254d1ae5d655a5dc0407cbcdd5a8c3986e985370f36ee",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 66,
+    "line": 70,
     "text": "webgl",
     "hash": "8bf0997da5792435abb45a29e72d89a69e4907de2301f231700b35935237df59",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 67,
+    "line": 71,
     "text": "fallback",
     "hash": "0717269af9846d0033dcee3e24f464bd4a5122da9d19adfb20c48afb8469569c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 72,
+    "line": 76,
     "text": "fallback",
     "hash": "0717269af9846d0033dcee3e24f464bd4a5122da9d19adfb20c48afb8469569c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 92,
+    "line": 89,
+    "text": "resize",
+    "hash": "2abb45eb3b206811204d9e5fa12891e9fa26b33cfc6aacb51855bdc7b7bbebb5",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 93,
+    "text": "resize",
+    "hash": "2abb45eb3b206811204d9e5fa12891e9fa26b33cfc6aacb51855bdc7b7bbebb5",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 105,
     "text": "enc-scene",
     "hash": "ca7cf42274e5cb9ca90b287c7be9cc3fa21761930d7ba4f2ea464e8959f0c3f7",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 92,
+    "line": 105,
     "text": "img",
     "hash": "2081a4063c9714d28d09221d55354801db974bbd5aed7259afcb078a9c891be2",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 93,
-    "text": "enc-scene-gl",
-    "hash": "324ac1be59b40949d744109c3182a74bd0e315efebd720c7c7a1cca5a2dd0f3c",
-    "decision": "pending factual-surface classification by Kevin"
-  },
-  {
-    "file": "src/counter/N64Scene.jsx",
-    "line": 94,
+    "line": 105,
     "text": "fallback",
     "hash": "0717269af9846d0033dcee3e24f464bd4a5122da9d19adfb20c48afb8469569c",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
     "file": "src/counter/N64Scene.jsx",
-    "line": 94,
+    "line": 105,
+    "text": "settled",
+    "hash": "58442863e380bb48e7935a0013a2f4d460e8ab4d9e6a3a75327034fbc2bc0e4a",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 106,
+    "text": "enc-scene-gl",
+    "hash": "324ac1be59b40949d744109c3182a74bd0e315efebd720c7c7a1cca5a2dd0f3c",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 107,
+    "text": "fallback",
+    "hash": "0717269af9846d0033dcee3e24f464bd4a5122da9d19adfb20c48afb8469569c",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 107,
     "text": "enc-scene-fallback",
     "hash": "31836a9ae89c9d751e7afaa66a670ad51945787ab0ca45d0048200db26290ef1",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 107,
+    "text": "./assets/stills/",
+    "hash": "7b0f78eeba99b1521adba1fe077d7b4906559a5d90225d88aa5c98f82fa7e893",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 107,
+    "text": "-",
+    "hash": "0933fb667296882d8c45abca58ac52e01c8db6f19e626b30de88f0f4ed143ec5",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/N64Scene.jsx",
+    "line": 107,
+    "text": ".png",
+    "hash": "4ebea1071c624adaa8c519516c1fa6b2a21ecb902cba2a4e4849c2cc7aa4b66a",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -10733,8 +10810,8 @@
   {
     "file": "src/counter/n64/stage.js",
     "line": 170,
-    "text": "N64 scene: a shader failed to compile; showing the illustration instead.",
-    "hash": "b71c00644ba4c31dd55a76994534a32a757b28a9ad325e84cffb374b9e4be772",
+    "text": "N64 scene shader failed. Showing the patient's still.",
+    "hash": "a45aed8692d8f404ce75a788de6bbceb021ee1219a8971c50731de0b08c6507e",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
@@ -11722,6 +11799,13 @@
     "line": 51,
     "text": "encounter",
     "hash": "aad788374f405174ce7a3b45d8d5988ee79170dc1f7fe63307e620494ca0c8ec",
+    "decision": "pending factual-surface classification by Kevin"
+  },
+  {
+    "file": "src/counter/still-framing.js",
+    "line": 6,
+    "text": "square",
+    "hash": "ed4cd4e9160a7573526a52574efbe04e38fb45c189b9fb4b7a2d2e07f5ed2bfb",
     "decision": "pending factual-surface classification by Kevin"
   },
   {
