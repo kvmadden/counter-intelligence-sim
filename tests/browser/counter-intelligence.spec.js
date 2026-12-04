@@ -696,6 +696,9 @@ test("shows each patient's own offline scene when WebGL is unavailable from laun
     await page.getByRole("button", { name: /To the counter/ }).click();
     const scene = page.getByRole("img", { name: new RegExp(id + " waits", "i") });
     await expect(scene).toHaveAttribute("data-scene", "fallback");
+    // Three reports exactly this failed context creation. Every other error
+    // remains a failure, including extra errors from subsequent exchanges.
+    expect(problems.get(page).splice(0)).toEqual(["console.error: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]);
     const img = scene.locator("img");
     await img.evaluate(image => image.decode());
     expect(await img.evaluate(image => image.naturalWidth)).toBe(200);
@@ -703,11 +706,17 @@ test("shows each patient's own offline scene when WebGL is unavailable from laun
     const frames = fs.readdirSync(dir).filter(name => name.startsWith(id + "-"));
     expect(frames.some(name => src === "data:image/png;base64," + fs.readFileSync(path.join(dir, name)).toString("base64")), id).toBe(true);
     await expect(img).toHaveAttribute("alt", "");
+    if (id === "jordan") {
+      // The deck and address bar can change the available height even after
+      // context creation has failed. Match the camera to the scene itself.
+      for (const [shape, height] of [["wide", 300], ["tall", 608]]) {
+        await scene.evaluate((host, h) => Object.assign(host.style, { width: "400px", height: h + "px" }), height);
+        await expect(img).toHaveAttribute("data-framing", shape);
+        await expect.poll(() => img.evaluate(image => image.naturalHeight)).toBe(height / 2);
+      }
+    }
     await page.getByRole("button", { name: "Ask", exact: true }).click();
     await expect(page.getByRole("button", { name: "All moves" })).toBeVisible();
-    // Three reports exactly this failed context creation. Every other error
-    // remains a failure, including extra errors from subsequent exchanges.
-    expect(problems.get(page).splice(0)).toEqual(["console.error: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]);
   }
 });
 

@@ -104,6 +104,6 @@ export default function N64Scene({ patientId, beat, label }) {
 
   return <div ref={hostRef} className="enc-scene" role="img" aria-label={label} data-scene={status.mode} data-draw-calls={status.drawCalls} data-camera={status.mode === "fallback" ? "settled" : camera}>
     <div ref={glRef} className="enc-scene-gl" />
-    {status.mode === "fallback" && <img className="enc-scene-fallback" src={STILLS[`./assets/stills/${lookId}-${framing}.png`]} alt="" />}
+    {status.mode === "fallback" && <img className="enc-scene-fallback" data-framing={framing} src={STILLS[`./assets/stills/${lookId}-${framing}.png`]} alt="" />}
   </div>;
 }
