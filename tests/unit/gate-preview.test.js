@@ -9,9 +9,15 @@ import { isPreviewReadyOutput, startPreview } from "../../scripts/gate.mjs";
 const servers = [];
 const testRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const viteBin = path.join(testRoot, "node_modules", "vite", "bin", "vite.js");
+const originalCiPort = process.env.CI_PORT;
 let fixtureRoot;
 
 afterEach(async () => {
+  if (originalCiPort === undefined) {
+    delete process.env.CI_PORT;
+  } else {
+    process.env.CI_PORT = originalCiPort;
+  }
   for (const server of servers.splice(0)) {
     if (server.listening) await new Promise((resolve) => server.close(resolve));
   }
@@ -36,20 +42,50 @@ async function freePort() {
   return port;
 }
 
+function assertPortReadiness(expectedPort, wrongPort) {
+  const colored = `\x1b[1m\x1b[36mLocal\x1b[39m\x1b[22m: \x1b[36mhttp://127.0.0.1:${expectedPort}/\x1b[39m\n`;
+  expect(isPreviewReadyOutput(colored)).toBe(true);
+  expect(isPreviewReadyOutput(`  ➜  Local:   http://127.0.0.1:${expectedPort}/\n`)).toBe(true);
+  expect(isPreviewReadyOutput(`  ➜  Local:   http://127.0.0.1:${expectedPort}/\r\n`)).toBe(true);
+  expect(isPreviewReadyOutput(`  ➜  Local:   http://127.0.0.1:${expectedPort}/`)).toBe(false);
+  expect(isPreviewReadyOutput(`Local: http://127.0.0.1:${expectedPort}/\n`, wrongPort)).toBe(false);
+  expect(isPreviewReadyOutput(`Local: http://127.0.0.1:${wrongPort}/\n`)).toBe(false);
+  expect(isPreviewReadyOutput("Local: http://127.0.0.1:9/\n")).toBe(false);
+  expect(isPreviewReadyOutput(`Local: http://evil.example:${expectedPort}/\n`)).toBe(false);
+  expect(isPreviewReadyOutput(`Local: http://127.0.0.1:${expectedPort}.evil.example/\n`)).toBe(false);
+  expect(isPreviewReadyOutput(`Error: Local: http://127.0.0.1:${expectedPort}/\n`)).toBe(false);
+  expect(isPreviewReadyOutput("Local: http://127.0.0.1:notaport/\n")).toBe(false);
+  expect(isPreviewReadyOutput("Local: http://127.0.0.1:70000/\n")).toBe(false);
+  expect(isPreviewReadyOutput("\x1b[36mLocal\x1b[39m:\n")).toBe(false);
+  expect(isPreviewReadyOutput("ready in 100 ms\n")).toBe(false);
+}
+
 describe("gate preview ownership", () => {
-  it("requires a complete, newline-ended Local URL for the requested preview port", () => {
-    const colored = "\x1b[1m\x1b[36mLocal\x1b[39m\x1b[22m: \x1b[36mhttp://127.0.0.1:4186/\x1b[39m\n";
-    expect(isPreviewReadyOutput(colored)).toBe(true);
-    expect(isPreviewReadyOutput("  ➜  Local:   http://127.0.0.1:4186/\n")).toBe(true);
-    expect(isPreviewReadyOutput("  ➜  Local:   http://127.0.0.1:4186/\r\n")).toBe(true);
-    expect(isPreviewReadyOutput("  ➜  Local:   http://127.0.0.1:4186/")).toBe(false);
-    expect(isPreviewReadyOutput("Local: http://127.0.0.1:4186/\n", 4187)).toBe(false);
-    expect(isPreviewReadyOutput("Local: http://127.0.0.1:9/\n")).toBe(false);
-    expect(isPreviewReadyOutput("Local: http://evil.example:4186/\n")).toBe(false);
-    expect(isPreviewReadyOutput("Local: http://127.0.0.1:4186.evil.example/\n")).toBe(false);
-    expect(isPreviewReadyOutput("Error: Local: http://127.0.0.1:4186/\n")).toBe(false);
-    expect(isPreviewReadyOutput("\x1b[36mLocal\x1b[39m:\n")).toBe(false);
-    expect(isPreviewReadyOutput("ready in 100 ms\n")).toBe(false);
+  it("requires a complete, newline-ended Local URL for the default preview port", () => {
+    delete process.env.CI_PORT;
+    assertPortReadiness(4186, 4187);
+  });
+
+  it("requires a complete, newline-ended Local URL when CI_PORT sets a custom port", async () => {
+    let customPort = await freePort();
+    while (customPort === 4186) {
+      customPort = await freePort();
+    }
+    process.env.CI_PORT = String(customPort);
+    assertPortReadiness(customPort, 4186);
+
+    for (const malformed of ["abc", "0", "70000", "-1", "4186extra"]) {
+      process.env.CI_PORT = malformed;
+      expect(isPreviewReadyOutput("Local: http://127.0.0.1:4186/\n")).toBe(false);
+      expect(isPreviewReadyOutput(`Local: http://127.0.0.1:${customPort}/\n`)).toBe(false);
+    }
+  });
+
+  it("respects the ambient preview port passed to the test runner", () => {
+    const raw = process.env.CI_PORT;
+    const expectedPort = raw === undefined || raw === "" ? 4186 : Number(raw);
+    const wrongPort = expectedPort === 4186 ? 4187 : 4186;
+    assertPortReadiness(expectedPort, wrongPort);
   });
 
   it("waits for the launched Vite preview and returns its child", async () => {

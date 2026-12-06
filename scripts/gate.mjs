@@ -6,7 +6,20 @@ import { stripVTControlCharacters } from "node:util";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = Number(process.env.CI_PORT || 4186);
+const DEFAULT_PORT = 4186;
+
+function parsePort(value) {
+  const text = String(value ?? "");
+  if (!/^\d+$/.test(text)) return null;
+  const parsed = Number(text);
+  return Number.isInteger(parsed) && parsed >= 1 && parsed <= 65535 ? parsed : null;
+}
+
+export function resolvePreviewPort(env = process.env) {
+  const raw = env?.CI_PORT;
+  if (raw === undefined || raw === "") return DEFAULT_PORT;
+  return parsePort(raw);
+}
 const BROWSER_PROJECTS = [
   "phone-portrait-430x932",
   "phone-portrait-390x844",
@@ -40,24 +53,30 @@ const steps = [
 // Vite may colorize the banner or write it to stderr. A partial URL can
 // arrive in another chunk, so only accept an entire, newline-ended Local line
 // for the requested loopback port, never an unrelated process or host.
-export function isPreviewReadyOutput(output, port = PORT) {
+export function isPreviewReadyOutput(output, port = resolvePreviewPort()) {
+  const validPort = parsePort(port);
+  if (validPort === null) return false;
   const lines = stripVTControlCharacters(output).split(/\r?\n/).slice(0, -1);
   return lines.some((line) => {
     const match = line.match(/^\s*(?:➜\s*)?Local:\s*(http:\/\/\S+)\s*$/);
     if (!match) return false;
     try {
       const url = new URL(match[1]);
-      return url.hostname === "127.0.0.1" && url.port === String(port);
+      return url.hostname === "127.0.0.1" && url.port === String(validPort);
     } catch {
       return false;
     }
   });
 }
 
-export async function startPreview({ port = PORT, cwd = root, viteBin = path.join(cwd, "node_modules", "vite", "bin", "vite.js"), timeoutMs = 30_000 } = {}) {
+export async function startPreview({ port = resolvePreviewPort(), cwd = root, viteBin = path.join(cwd, "node_modules", "vite", "bin", "vite.js"), timeoutMs = 30_000 } = {}) {
+  const validPort = parsePort(port);
+  if (validPort === null) {
+    throw new Error(`invalid preview port: ${String(port)}`);
+  }
   const child = spawn(
     process.execPath,
-    [viteBin, "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
+    [viteBin, "preview", "--host", "127.0.0.1", "--port", String(validPort), "--strictPort"],
     { cwd, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env } },
   );
   let output = "";
@@ -73,14 +92,14 @@ export async function startPreview({ port = PORT, cwd = root, viteBin = path.joi
     const onOutput = (chunk) => {
       output += chunk;
       // Vite may color the Local label in CI, splitting the literal text with ANSI codes.
-      if (isPreviewReadyOutput(output, port) && !settled) {
+      if (isPreviewReadyOutput(output, validPort) && !settled) {
         settled = true;
         resolve(child);
       }
     };
     child.stdout.on("data", onOutput);
     child.stderr.on("data", onOutput);
-    timer = setTimeout(() => reject(new Error(`vite preview on ${port} did not become ready in ${timeoutMs}ms${output ? `: ${output.trim()}` : ""}`)), timeoutMs);
+    timer = setTimeout(() => reject(new Error(`vite preview on ${validPort} did not become ready in ${timeoutMs}ms${output ? `: ${output.trim()}` : ""}`)), timeoutMs);
   });
   try {
     return await ready;
@@ -98,6 +117,12 @@ export async function startPreview({ port = PORT, cwd = root, viteBin = path.joi
 }
 
 async function main() {
+  const activePort = resolvePreviewPort();
+  if (activePort === null) {
+    console.error(`[gate] preview startup: FAIL (invalid CI_PORT: ${String(process.env.CI_PORT)})`);
+    process.exitCode = 1;
+    return;
+  }
   const only = process.argv.slice(2);
   const results = [];
   let preview = null;
@@ -105,13 +130,13 @@ async function main() {
     for (const [name, cmd, args] of steps) {
       if (only.length && !only.some((o) => name.includes(o))) continue;
       if (name.startsWith("browser ") && !preview) {
-        preview = await startPreview();
+        preview = await startPreview({ port: activePort });
       }
       const t0 = Date.now();
       const env = {
         ...process.env,
         CI: process.env.CI || "1",
-        CI_PORT: String(PORT),
+        CI_PORT: String(activePort),
         ...(name.startsWith("browser ") ? { PLAYWRIGHT_REUSE_SERVER: "1" } : {}),
       };
       const r = spawnSync(cmd, args, { cwd: root, stdio: "inherit", env });
