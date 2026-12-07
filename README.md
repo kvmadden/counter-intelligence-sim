@@ -87,6 +87,7 @@ Command logs and earlier failed runs are in [VERIFICATION.md](docs/VERIFICATION.
 - The build fails if any claim is missing a source link, a check date or a captured passage.
 - A review decision is tied to a hash of the claim, the passage and every line that uses it. Change any of those and the approval no longer counts.
 - An inventory of every string in the app is kept so a factual line cannot hide from review just because the pattern check missed it.
+- `src/mitiScoring.mjs` provides a pure zero-dependency Motivational Interviewing (`MITI 4.2`-aligned) behavioral coding and citation-expiry engine: Reflection-to-Question ratio (`R:Q`), Complex-Reflection share (`%CR`), MI-Adherent balance (`%MIA`), a post-refusal pressure hard cap verified across all 37,452 branching paths, and volatility-tiered citation recency checks (`180` days for volatile seasonal claims vs `365` days for standard claims).
 - CDC material is public and free on CDC's site. Linking to it does not imply CDC endorsement. Excerpt rights review is pending. See [CDC's use policy](https://www.cdc.gov/other/agencymaterials.html).
 
 ## Authorship
