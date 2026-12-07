@@ -477,8 +477,9 @@ function battlePress(key) {
         G.menuKind = 'shot'; G.st = ST.CHOICE; G.stT = 0; G.arm = null;
         TLmark('menu_shot');
         AU.sfx.card();
-      } else {
-        // If already in shot mode, pressing 4 again could cancel back to responses
+      } else if (G.enc.clock > 0) {
+        // If already in shot mode, pressing 4 again could cancel back to responses.
+        // Clock 0 is a forced shot: key 4 must not reopen the counter menu.
         G.menuKind = 'counter'; G.st = ST.CHOICE; G.stT = 0; G.arm = null;
         TLmark('menu_counter');
         AU.sfx.card();

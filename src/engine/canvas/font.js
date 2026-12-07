@@ -62,13 +62,19 @@ const FONT = {
 const CHW = 6; // advance: 5px glyph + 1px spacing
 
 // ---- layout helpers -------------------------------------------------------
-function textW(str, scale) { scale = scale || 1; return str.length * CHW * scale - scale; }
+function textW(str, scale) {
+  scale = scale || 1;
+  if (str.length === 0) return 0;
+  return str.length * CHW * scale - scale;
+}
 
 // Force a single line to fit maxW pixels: truncate with ".." if needed.
 function fitLine(str, maxW, scale) {
   scale = scale || 1;
-  const chars = Math.max(1, Math.floor((maxW + scale) / (CHW * scale)));
+  const chars = Math.floor((maxW + scale) / (CHW * scale));
   if (str.length <= chars) return str;
+  // ".." needs two cells. A narrower budget keeps only the prefix that fits.
+  if (chars < 2) return str.slice(0, Math.max(0, chars));
   return str.slice(0, chars - 2) + '..';
 }
 
@@ -88,7 +94,8 @@ function wrapText(str, maxW, scale, maxLines) {
   }
   if (cur) lines.push(cur);
   const out = [];
-  for (let i = 0; i < Math.min(lines.length, maxLines || 2); i++) out.push(fitLine(lines[i], maxW, scale));
+  const limit = maxLines ?? 2;
+  for (let i = 0; i < Math.min(lines.length, limit); i++) out.push(fitLine(lines[i], maxW, scale));
   return out;
 }
 function testW(str, scale) { return textW(str, scale); }

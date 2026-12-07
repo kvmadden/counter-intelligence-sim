@@ -13,9 +13,11 @@ describe("text width", () => {
     expect(textW("A", undefined)).toBe(5);
   });
 
-  // The width formula subtracts one spacing unit even when there are no glyphs,
-  // so the empty string is reported as -1 at 1x and -2 at 2x. Left unfixed on purpose.
-  it.todo("reports zero width for an empty string");
+  it("reports zero width for an empty string", () => {
+    expect(textW("")).toBe(0);
+    expect(textW("", 2)).toBe(0);
+    expect(textW("", 0)).toBe(0);
+  });
 });
 
 describe("fitLine", () => {
@@ -31,10 +33,16 @@ describe("fitLine", () => {
     expect(textW(fitted)).toBeGreaterThan(0);
   });
 
-  // The fitter budgets at least one character, then slices budget-2. A budget of
-  // 1 uses slice(0, -1), which keeps almost the whole string and then appends
-  // "..", so "HELLO" at maxW 0 or 5 becomes "HELL.." and grows. Left unfixed on purpose.
-  it.todo("keeps a too-narrow line inside maxW instead of appending dots to most of the string");
+  it("keeps a too-narrow line inside maxW instead of appending dots to most of the string", () => {
+    expect(fitLine("HELLO", 0)).toBe("");
+    expect(textW(fitLine("HELLO", 0))).toBeLessThanOrEqual(0);
+    expect(fitLine("HELLO", 5)).toBe("H");
+    expect(textW(fitLine("HELLO", 5))).toBeLessThanOrEqual(5);
+    expect(fitLine("HELLO", textW(".."))).toBe("..");
+    expect(textW(fitLine("HELLO WORLD", 40))).toBeLessThanOrEqual(40);
+    expect(fitLine("HELLO", 0).endsWith("..")).toBe(false);
+    expect(fitLine("HELLO", 5).endsWith("..")).toBe(false);
+  });
 });
 
 describe("wrapText", () => {
@@ -56,7 +64,8 @@ describe("wrapText", () => {
     expect(wrapText("ABCDEFGHIJKLMNO", 200)).toEqual(["ABCDEFGHIJKLMNO"]);
   });
 
-  // maxLines || 2 treats an explicit 0 as the default. "one two three" at a
-  // 20px measure still returns two lines. Left unfixed on purpose.
-  it.todo("returns no lines when maxLines is 0");
+  it("returns no lines when maxLines is 0", () => {
+    expect(wrapText("one two three", 20, 1, 0)).toEqual([]);
+    expect(wrapText("hello world", 80, 1, 0)).toEqual([]);
+  });
 });

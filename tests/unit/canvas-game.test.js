@@ -170,12 +170,32 @@ describe("the shift state machine", () => {
     expect(G.arm).toBeNull();
   });
 
-  // Choice at clock 0 refuses key 4, so the forced shot menu stays up. The
-  // armed-pitch state does not repeat that check. Key 4 still clears the arm
-  // and returns to the counter menu, which lets the exchange continue after
-  // the clock has expired. The click row for 4 is already hidden. Left unfixed
-  // on purpose.
-  it.todo("keeps a zero clock on the shot menu when 4 is pressed during an armed pitch");
+  it("keeps a zero clock on the shot menu when 4 is pressed during an armed pitch", () => {
+    reachChoice();
+    SC.press("4");
+    SC.press("1");
+    expect(G.st).toBe(ST.ARM);
+    expect(G.arm).toMatchObject({ kind: "pitch", id: "LAYUP" });
+    expect(G.menuKind).toBe("shot");
+
+    // A live clock still lets 4 leave the shot menu.
+    SC.press("4");
+    expect(G.menuKind).toBe("counter");
+    expect(G.st).toBe(ST.CHOICE);
+    expect(G.arm).toBeNull();
+
+    SC.press("4");
+    SC.press("1");
+    G.enc.clock = 0;
+    const marks = SC.timeline().map((mark) => mark.name);
+    SC.press("4");
+    expect(G.enc.clock).toBe(0);
+    expect(G.menuKind).toBe("shot");
+    expect(G.st).toBe(ST.ARM);
+    expect(G.arm).toMatchObject({ kind: "pitch", id: "LAYUP" });
+    expect(SC.timeline().map((mark) => mark.name)).toEqual(marks);
+    expect(SC.clickables().map((target) => target.key)).not.toContain("4");
+  });
 
   it("waits out the end lock, then sends a win onward and a loss to continue or debrief", () => {
     G.mode = "battle";

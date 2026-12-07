@@ -44,6 +44,7 @@ const L = {
     if (!enc.usedObjs) enc.usedObjs = {};
     const pool = c.objections.filter((_, i) => !enc.usedObjs[i]);
     if (pool.length === 0) {
+      if (c.objections.length === 0) return null;
       // Reset pool
       enc.usedObjs = {};
       return this.pickObjection(enc, rng);
@@ -61,7 +62,8 @@ const L = {
     // Track stats
     if (!enc.stats) enc.stats = { good: 0, adequate: 0, bad: 0, shots: 0, made: 0, exchanges: 0 };
     enc.stats.exchanges++;
-    enc.stats[q]++;
+    if (q === 'good' || q === 'adequate') enc.stats[q]++;
+    else enc.stats.bad++;
     
     if (!charData && typeof CHARS !== 'undefined') {
       charData = CHARS[enc.charIdx !== undefined ? enc.charIdx : (typeof CHAR_INDEX !== 'undefined' ? CHAR_INDEX : 0)];
@@ -96,13 +98,20 @@ const L = {
   },
 
   pitchOdds(enc, shotId, rng) {
-    let o = BAL.SHOT_BASE[shotId] + enc.trust * BAL.SHOT_PER[shotId];
+    const base = BAL.SHOT_BASE[shotId];
+    const per = BAL.SHOT_PER[shotId];
+    if (base == null || per == null) return 0;
+    let o = base + enc.trust * per;
     if (enc.fire) o += BAL.FIRE_BONUS;
     if (enc.clock <= 0 && !enc.forcedUsed) o += BAL.FORCED_BONUS * 100;
     return Math.max(0.05, Math.min(1, o / 100));
   },
 
   applyPitch(enc, shotId, rng) {
+    if (BAL.SHOT_BASE[shotId] == null || BAL.SHOT_PER[shotId] == null
+        || BAL.SHOT_GOALS[shotId] == null || BAL.SHOT_FAIL_DOUBT[shotId] == null) {
+      return { kind: 'pitch', made: false, rejected: true, odds: 0, roll: null, shot: { id: shotId } };
+    }
     const odds = L.pitchOdds(enc, shotId, rng);
     const roll = rng();
     const made = roll < odds;
@@ -125,7 +134,13 @@ const L = {
   gradeEncounter(enc) {
     const s = enc.stats || { good: 0, adequate: 0, bad: 0, shots: 0, made: 0, exchanges: 0 };
     const total = s.good + s.adequate + s.bad;
-    if (total === 0) return { listen: 'F', address: 'F', recommend: 'F' };
+    // Making the Recommendation: did they take shots at good trust levels?
+    const shotQuality = s.shots > 0 && s.made > 0 ? (s.made / s.shots) : 0;
+    const recommend = shotQuality >= 0.7 ? 'A' : shotQuality >= 0.5 ? 'B' : shotQuality >= 0.3 ? 'C' : 'F';
+    if (total === 0) {
+      if (!(s.shots > 0)) return { listen: 'F', address: 'F', recommend: 'F' };
+      return { listen: 'F', address: 'F', recommend, empathyPct: 0, badPct: 0, shotQuality };
+    }
     
     const empathyPct = s.good / total;
     const badPct = s.bad / total;
@@ -135,10 +150,6 @@ const L = {
     
     // Addressing Concerns: inverse of bad response rate  
     const address = badPct <= 0.1 ? 'A' : badPct <= 0.25 ? 'B' : badPct <= 0.4 ? 'C' : 'F';
-    
-    // Making the Recommendation: did they take shots at good trust levels?
-    const shotQuality = s.shots > 0 && s.made > 0 ? (s.made / s.shots) : 0;
-    const recommend = shotQuality >= 0.7 ? 'A' : shotQuality >= 0.5 ? 'B' : shotQuality >= 0.3 ? 'C' : 'F';
     
     return { listen, address, recommend, empathyPct, badPct, shotQuality };
   },
