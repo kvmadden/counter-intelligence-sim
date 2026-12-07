@@ -27,6 +27,6 @@ export function PortraitOnly() {
   return <div className="ci-portrait-only" role="alert">
     <RxCursor className="ci-portrait-mark" />
     <p className="ci-portrait-title">Turn your phone upright</p>
-    <p className="ci-portrait-note">Counter Intelligence plays in portrait. Your file is right where you left it.</p>
+    <p className="ci-portrait-note">Vaccine Conversation Practice plays in portrait. Your file is right where you left it.</p>
   </div>;
 }

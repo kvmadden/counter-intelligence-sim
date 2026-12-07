@@ -1,4 +1,4 @@
-// Counter Intelligence: the one place this game's palette and type live.
+// Vaccine Conversation Practice: the one place this game's palette and type live.
 //
 // Kevin ruled 2026-09-15 that the game is unbranded: no madden-tokens and no
 // IBM Plex, a bespoke late-1990s N64 shooter homage instead. Components consume the CSS

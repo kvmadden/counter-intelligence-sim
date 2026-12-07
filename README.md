@@ -1,6 +1,6 @@
-# Counter Intelligence
+# Vaccine Conversation Practice
 
-Counter Intelligence is an offline branching game for pharmacy staff practicing respectful vaccine conversations at the counter.
+Vaccine Conversation Practice is an offline branching game for pharmacy staff practicing respectful vaccine conversations at the counter.
 
 Choose how to respond to fictional patients, then read a debrief explaining the conversation and linking its factual claims to public sources. Dialogue is written in advance. There is no free text or generated advice.
 
