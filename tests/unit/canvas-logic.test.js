@@ -74,10 +74,19 @@ describe("objection draws", () => {
     setCharIndex(0);
   });
 
-  // An empty objection list makes the unused pool empty. The reset then calls
-  // itself again, and the pool is still empty, so the call recurses until the
-  // stack overflows. Left unfixed on purpose.
-  it.todo("returns without recursing when the character has no objections");
+  it("returns without recursing when the character has no objections", () => {
+    const enc = L.newEnc(0);
+    const saved = CHARS[0].objections;
+    CHARS[0].objections = [];
+    try {
+      expect(L.pickObjection(enc, () => {
+        throw new Error("nothing to draw");
+      })).toBeNull();
+      expect(enc.usedObjs).toEqual({});
+    } finally {
+      CHARS[0].objections = saved;
+    }
+  });
 });
 
 describe("response scoring", () => {
@@ -160,10 +169,26 @@ describe("response scoring", () => {
     expect(sticky.trust).toBe(CHARS[3].startTrust);
   });
 
-  // Anything other than good or adequate takes the bad effect, but the counter
-  // updated is stats[q]. An unknown quality stores NaN on that key and never
-  // increments stats.bad. Left unfixed on purpose.
-  it.todo("counts an unknown response quality as a bad exchange instead of storing NaN");
+  it("counts an unknown response quality as a bad exchange instead of storing NaN", () => {
+    const enc = L.newEnc(0);
+    const result = L.applyResponse(enc, { q: "mystery", tech: "LECTURE" }, OBJECTION, PLAIN);
+    expect(result).toMatchObject({
+      kind: "response",
+      result: "bad",
+      trustGain: 0,
+      doubtGain: OBJECTION.doubt,
+      technique: null,
+    });
+    expect(enc.stats.bad).toBe(1);
+    expect(enc.stats.exchanges).toBe(1);
+    expect(enc.stats.good).toBe(0);
+    expect(enc.stats.adequate).toBe(0);
+    expect(Object.hasOwn(enc.stats, "mystery")).toBe(false);
+    expect(enc.doubt).toBe(OBJECTION.doubt);
+    expect(enc.heat).toBe(0);
+    expect(enc.fire).toBe(false);
+    for (const value of Object.values(enc.stats)) expect(Number.isNaN(value)).toBe(false);
+  });
 });
 
 describe("pitch odds and results", () => {
@@ -246,10 +271,26 @@ describe("pitch odds and results", () => {
     expect(L.pitchOdds(later, "LAYUP", () => 0)).toBeGreaterThan(L.pitchOdds({ ...later, clock: 10, forcedUsed: false, trust: later.trust, fire: false }, "LAYUP", () => 0));
   });
 
-  // An unknown shot id reads missing balance rows. Odds become NaN, the roll
-  // misses, and doubt is increased by undefined, so doubt itself becomes NaN.
-  // Left unfixed on purpose.
-  it.todo("rejects an unknown shot id without setting doubt to NaN");
+  it("rejects an unknown shot id without setting doubt to NaN", () => {
+    const enc = L.newEnc(0);
+    enc.doubt = 3;
+    enc.trust = 40;
+    enc.fire = true;
+    enc.heat = BAL.HEAT_MAX;
+    const rng = () => 0.99;
+    expect(L.pitchOdds(enc, "NOPE", rng)).toBe(0);
+    expect(Number.isNaN(L.pitchOdds(enc, "NOPE", rng))).toBe(false);
+    const result = L.applyPitch(enc, "NOPE", rng);
+    expect(result).toMatchObject({ kind: "pitch", made: false, rejected: true, odds: 0, shot: { id: "NOPE" } });
+    expect(enc.doubt).toBe(3);
+    expect(Number.isNaN(enc.doubt)).toBe(false);
+    expect(enc.goals).toBe(0);
+    expect(enc.fire).toBe(true);
+    expect(enc.heat).toBe(BAL.HEAT_MAX);
+    expect(enc.trust).toBe(40);
+    expect(enc.forcedUsed).toBe(false);
+    expect(enc.stats).toEqual({ good: 0, adequate: 0, bad: 0, shots: 0, made: 0, exchanges: 0 });
+  });
 });
 
 describe("encounter grades", () => {
@@ -285,10 +326,24 @@ describe("encounter grades", () => {
     expect(gradedMix.shotQuality).toBeCloseTo(0.7, 12);
   });
 
-  // The early return treats zero dialogue marks as a total fail and never reads
-  // shots. A bout that only pitches, and makes both, still gets recommend F.
-  // Left unfixed on purpose.
-  it.todo("grades the recommendation from made shots even when no dialogue quality was recorded");
+  it("grades the recommendation from made shots even when no dialogue quality was recorded", () => {
+    const both = graded({ shots: 2, made: 2 });
+    expect(both.listen).toBe("F");
+    expect(both.address).toBe("F");
+    expect(both.recommend).toBe("A");
+    expect(both.shotQuality).toBe(1);
+    expect(graded({ shots: 10, made: 5 }).recommend).toBe("B");
+    expect(graded({ shots: 10, made: 3 }).recommend).toBe("C");
+    expect(graded({ shots: 10, made: 2 }).recommend).toBe("F");
+    expect(graded({ shots: 4, made: 0 })).toEqual({
+      listen: "F",
+      address: "F",
+      recommend: "F",
+      empathyPct: 0,
+      badPct: 0,
+      shotQuality: 0,
+    });
+  });
 });
 
 describe("encounter rng", () => {
