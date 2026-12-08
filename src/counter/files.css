@@ -91,6 +91,10 @@ button.ci-side-tab:hover { color: var(--ci-ink); }
 .ci-select-frame { width: min(100%, 560px); min-height: calc(100dvh - 36px - var(--safe-top) - var(--safe-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: "title title" "files files" "heading note"; gap: 16px; animation: ci-settle 220ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 .ci-select-title { grid-area: title; display: flex; align-items: center; gap: 12px; font-family: var(--ci-font-menu); font-size: clamp(0.8125rem, 3vw, 0.9375rem); letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: var(--ci-menu); }
 .ci-select-title::before, .ci-select-title::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--ci-menu) 28%, transparent); }
+@media (max-width: 440px) {
+  .ci-select-title { justify-content: center; white-space: normal; text-align: center; letter-spacing: 0; font-size: 0.8125rem; }
+  .ci-select-title::before, .ci-select-title::after { display: none; }
+}
 .ci-select-heading { grid-area: heading; align-self: end; font-family: var(--ci-font-menu); font-weight: 400; font-size: clamp(1.125rem, 5vw, 1.625rem); line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ci-menu); }
 .ci-select-note { grid-area: note; align-self: end; max-width: 9.5em; text-align: right; font-size: 0.8125rem; line-height: 1.35; color: var(--ci-menu-dim); }
 .ci-files { grid-area: files; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-content: center; justify-items: center; gap: 16px 12px; }

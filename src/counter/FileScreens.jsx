@@ -180,7 +180,7 @@ export function SelectFile({ patients, found = {}, onOpen }) {
   return <main className="ci-screen ci-select" data-testid="select-screen" data-count={patients.length} style={{ "--cols": cols, "--rows": Math.ceil(patients.length / cols) }}>
     <div className="ci-select-frame">
       <h1 ref={headingRef} tabIndex={-1} className="ci-select-heading">Select file</h1>
-      <p className="ci-select-title">Counter Intelligence</p>
+      <p className="ci-select-title">Vaccine Conversation Practice</p>
       <ul className="ci-files" aria-label="Patient files">
         {patients.map((patient, index) => <li key={patient.id}>
           <Folder patient={patient} found={found[patient.id] ?? []} index={index} active={index === active} onActivate={() => setActive(index)} onOpen={() => onOpen(patient.id)} />
