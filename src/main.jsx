@@ -19,6 +19,6 @@ for (const [k, v] of Object.entries(counterTheme)) root.style.setProperty(k, v);
 // The public field demo lives at /showcase (or ?showcase on the single-file build):
 // one short run with one fork. Everything else is the full game.
 const showcase = window.location.pathname.replace(/\/+$/, "").endsWith("/showcase") || new URLSearchParams(window.location.search).has("showcase");
-if (showcase) document.title = "Vaccine Conversation Practice · field demo";
+if (showcase) document.title = "Counter Intelligence · field demo";
 
 createRoot(document.getElementById("root")).render(showcase ? <Showcase /> : <CounterIntelligence />);
