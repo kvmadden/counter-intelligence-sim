@@ -118,7 +118,7 @@ export default function Showcase() {
 
   return <main className="enc-encounter sc" data-testid="showcase" data-take={take ?? "none"} data-phase={ended ? "ended" : fork ? "fork" : "playing"}>
     <header className="sc-bar">
-      <p className="sc-title">Vaccine Conversation Practice</p>
+      <p className="sc-title">Counter Intelligence</p>
       <p className="sc-sub"><span>Fictional demo</span><span className="sc-wide" aria-hidden="true">·</span><span className="sc-wide">Lines from the reviewed script</span><span className="sc-wide" aria-hidden="true">·</span><span className="sc-wide">Not medical advice</span></p>
     </header>
     {/* Kevin, 12/1 (second look): use the space. Wide screens give the scene the left
